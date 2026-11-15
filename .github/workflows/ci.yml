@@ -55,7 +55,8 @@ jobs:
           # 2026-11-15 17:45 +03: Moodle 5.3 (5.3.1, 2026-11-12) added; weekly upstream check, job 13
           - php: '8.3'
             moodle-branch: 'MOODLE_503_STABLE'
-            database: mariadb
+            # 2026-11-15 17:52 +03: pgsql, Moodle 5.3 needs MariaDB 11.4+ and the service is mariadb:10; job 13
+            database: pgsql
 
     steps:
       - name: Check out repository code
