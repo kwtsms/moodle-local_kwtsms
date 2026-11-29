@@ -27,12 +27,12 @@
 
 namespace local_kwtsms;
 
-// @codingStandardsIgnoreStart
+defined('MOODLE_INTERNAL') || die();
+
 require_once(__DIR__ . '/../lib/kwtsms/KwtSMS.php');
 require_once(__DIR__ . '/../lib/kwtsms/PhoneUtils.php');
 require_once(__DIR__ . '/../lib/kwtsms/MessageUtils.php');
 require_once(__DIR__ . '/../lib/kwtsms/ApiErrors.php');
-// @codingStandardsIgnoreEnd
 
 /**
  * Moodle-aware wrapper around the kwtsms-php library.
