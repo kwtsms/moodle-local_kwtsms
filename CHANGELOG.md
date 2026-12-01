@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-01
+
+### Changed
+- Tested on Moodle 4.3 to 5.3.
+- Small code clean-ups for the latest Moodle coding checks. No change to how the plugin works.
+
 ## [1.0.3] - 2026-11-07
 
 ### Added
