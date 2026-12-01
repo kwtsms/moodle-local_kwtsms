@@ -36,7 +36,7 @@ free API testing and credits that do not expire.
 ## Requirements
 
 - Moodle 4.3 or later, PHP 8.1 or later, PostgreSQL or MariaDB/MySQL.
-- A kwtSMS account (free test account, no papers): https://www.kwtsms.com/cportal/signup/
+- A kwtSMS account (free test account, no papers): https://www.kwtsms.com/cportal/signup/?utm_source=moodle&utm_medium=readme&utm_campaign=integrations
 
 ### Tested versions
 

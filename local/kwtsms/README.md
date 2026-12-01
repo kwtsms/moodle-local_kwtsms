@@ -21,7 +21,7 @@ Available on the official [Moodle Plugins Directory](https://moodle.org/plugins/
 - Arabic and English message support
 - REST/JSON API with client libraries for PHP, Python, JavaScript, and more
 
-**[Sign up for a kwtSMS account](https://www.kwtsms.com/account/signup/)** to get your API credentials and start sending SMS from your Moodle site.
+**[Sign up for a kwtSMS account](https://www.kwtsms.com/cportal/signup/?utm_source=moodle&utm_medium=readme&utm_campaign=integrations)** to get your API credentials and start sending SMS from your Moodle site.
 
 For more integrations, visit the [kwtSMS Integrations page](https://www.kwtsms.com/integrations.html).
 
