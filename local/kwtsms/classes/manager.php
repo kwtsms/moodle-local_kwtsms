@@ -217,8 +217,9 @@ class manager {
 
         // Step 11. Update cached balance from response if present.
         if (isset($response['balance-after'])) {
+            // 2026-12-03 22:02 +03: float, the API may return decimal credits; (int) cut 0.5 to 0 (#2172).
             $cachedata = [
-                'balance'   => (int) $response['balance-after'],
+                'balance'   => (float) $response['balance-after'],
                 'timestamp' => time(),
             ];
             api_client::set_cache('balance', json_encode($cachedata));
@@ -229,11 +230,12 @@ class manager {
         $status = $ok ? 'sent' : 'failed';
         $errorcode = $response['code'] ?? null;
         $apiresponse = api_client::sanitize_response($response);
-        $credits = (int) ($response['points-charged'] ?? 0);
+        // 2026-12-03 22:02 +03: float, the API may return decimal credits; (int) cut 0.5 to 0 (#2172).
+        $credits = (float) ($response['points-charged'] ?? 0);
 
         // Calculate per-phone credits (distribute evenly).
         $phonecount = count($normalized);
-        $creditsperphone = ($phonecount > 0) ? (int) floor($credits / $phonecount) : 0;
+        $creditsperphone = ($phonecount > 0) ? round($credits / $phonecount, 4) : 0;
 
         foreach ($normalized as $phone) {
             self::log_send(
@@ -300,7 +302,7 @@ class manager {
      * @param string      $status      Either 'sent' or 'failed'.
      * @param string      $apiresponse JSON-encoded API response (credentials stripped).
      * @param string|null $errorcode   The API error code, or null on success.
-     * @param int         $credits     Credits used for this phone.
+     * @param float       $credits     Credits used for this phone (may be decimal).
      * @param bool        $testmode    Whether test mode was enabled.
      * @param int         $templateid  The template record id.
      * @return void
@@ -314,7 +316,7 @@ class manager {
         string $status,
         string $apiresponse,
         ?string $errorcode,
-        int $credits,
+        float $credits,
         bool $testmode,
         int $templateid
     ): void {

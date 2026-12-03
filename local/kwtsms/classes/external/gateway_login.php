@@ -67,7 +67,7 @@ class gateway_login extends external_api {
 
         return [
             'success' => (bool) $result['success'],
-            'balance' => isset($result['balance']) ? (int) $result['balance'] : 0,
+            'balance' => isset($result['balance']) ? (float) $result['balance'] : 0,
             'error'   => $result['error'] ?? '',
         ];
     }
@@ -80,7 +80,8 @@ class gateway_login extends external_api {
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'success' => new external_value(PARAM_BOOL, 'Whether the login succeeded'),
-            'balance' => new external_value(PARAM_INT, 'Account balance after successful login', VALUE_DEFAULT, 0),
+            // 2026-12-03 22:02 +03: PARAM_FLOAT, decimal credits (#2172).
+            'balance' => new external_value(PARAM_FLOAT, 'Account balance after successful login', VALUE_DEFAULT, 0),
             'error'   => new external_value(PARAM_TEXT, 'Error message on failure', VALUE_DEFAULT, ''),
         ]);
     }

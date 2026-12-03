@@ -17,7 +17,7 @@
         <FIELD NAME="skip_reason" TYPE="char" LENGTH="50" NOTNULL="false" COMMENT="Reason if skipped, null otherwise"/>
         <FIELD NAME="api_response" TYPE="text" NOTNULL="false" COMMENT="Full JSON API response, credentials stripped"/>
         <FIELD NAME="error_code" TYPE="char" LENGTH="20" NOTNULL="false" COMMENT="kwtsms error code e.g. ERR003"/>
-        <FIELD NAME="credits_used" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="credits_used" TYPE="number" LENGTH="10" NOTNULL="true" DEFAULT="0" DECIMALS="4" COMMENT="Credits used; decimal since 2026120300 (#2172)"/>
         <FIELD NAME="test_mode" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
       </FIELDS>

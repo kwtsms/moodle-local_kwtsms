@@ -142,6 +142,16 @@ final class api_client_test extends \advanced_testcase {
     }
 
     /**
+     * Test that a decimal cached balance is kept, not cut to a whole number.
+     *
+     * 2026-12-03 22:03 +03: decimal credits (#2172).
+     */
+    public function test_get_cached_balance_keeps_decimals(): void {
+        api_client::set_cache('balance', json_encode(['balance' => 0.5, 'purchased' => 1000]));
+        $this->assertEquals(0.5, api_client::get_cached_balance());
+    }
+
+    /**
      * Test that get_cached_senderids returns empty array when no cache exists.
      */
     public function test_get_cached_senderids_defaults_to_empty(): void {
