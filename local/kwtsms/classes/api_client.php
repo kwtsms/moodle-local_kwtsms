@@ -179,7 +179,7 @@ class api_client {
 
         return [
             'success' => true,
-            'balance' => (int) $balance,
+            'balance' => (float) $balance,
             'error' => null,
         ];
     }
@@ -243,7 +243,7 @@ class api_client {
 
         return [
             'success' => true,
-            'balance' => (int) $balance,
+            'balance' => (float) $balance,
             'error' => null,
         ];
     }
@@ -308,9 +308,10 @@ class api_client {
      * Parses the cached balance JSON and returns the available balance,
      * or 0 if no cached data exists.
      *
-     * @return int The available balance, or 0.
+     * @return float The available balance, or 0.
      */
-    public static function get_cached_balance(): int {
+    public static function get_cached_balance(): float {
+        // 2026-12-03 22:02 +03: float, the API may return decimal credits; (int) cut 0.5 to 0 (#2172).
         $json = self::get_cache('balance');
         if ($json === null) {
             return 0;
@@ -321,7 +322,7 @@ class api_client {
             return 0;
         }
 
-        return (int) ($data['balance'] ?? 0);
+        return (float) ($data['balance'] ?? 0);
     }
 
     /**
@@ -402,9 +403,10 @@ class api_client {
      * Fetch balance from the API and cache the response.
      *
      * @param \KwtSMS\KwtSMS $client The API client instance.
-     * @return int The available balance.
+     * @return float The available balance.
      */
-    private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): int {
+    private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): float {
+        // 2026-12-03 22:02 +03: float, the API may return decimal credits; (int) cut 0.5 to 0 (#2172).
         [$ok, $balance, $error] = $client->verify();
         if ($ok) {
             $cachedata = [
@@ -413,7 +415,7 @@ class api_client {
                 'timestamp' => time(),
             ];
             self::set_cache('balance', json_encode($cachedata));
-            return (int) $balance;
+            return (float) $balance;
         }
 
         return 0;

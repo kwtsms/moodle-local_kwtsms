@@ -153,7 +153,7 @@ foreach ($records as $record) {
         'statuslabel'    => $statuslabel,
         'badgeclass'     => $badgeclass,
         'skipreason'     => $skipreason,
-        'credits'        => (int) $record->credits_used,
+        'credits'        => (float) $record->credits_used,
         'testmode'       => (bool) $record->test_mode,
         'message'        => $record->message,
         'hasapiresponse' => !empty($record->api_response),

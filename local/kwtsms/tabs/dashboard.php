@@ -38,7 +38,8 @@ $isconfigured = api_client::is_configured();
 $isenabled = api_client::is_enabled();
 $testmode = (bool) get_config('local_kwtsms', 'test_mode');
 
-$balance = (int) api_client::get_cached_balance();
+// 2026-12-03 22:02 +03: float, the API may return decimal credits; (int) cut 0.5 to 0 (#2172).
+$balance = api_client::get_cached_balance();
 $balancerecord = $DB->get_record('local_kwtsms_cache', ['cache_key' => 'balance']);
 $lastsynced = $balancerecord ? userdate($balancerecord->timemodified) : get_string('never_synced', 'local_kwtsms');
 
