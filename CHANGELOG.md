@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- Arabic: Sender ID wording matches the kwtSMS portal.
 - The admin pages follow Moodle's light or dark colour mode by themselves (Moodle 5.x Boost colour mode); older Moodle versions keep today's look.
 
 ### Fixed
