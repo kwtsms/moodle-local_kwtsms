@@ -1,3 +1,4 @@
+/* 2026-12-06 07:02 +03: light AND dark, colours follow the Boost colour mode (Bootstrap 5.3 --bs-* vars switch under [data-bs-theme="dark"]); old literal = fallback for Moodle 4.x, #2225. */
 /* kwtSMS plugin styles */
 
 /* Dashboard cards */
@@ -8,7 +9,7 @@
 .kwtsms-dashboard .card-title {
     font-size: 0.9rem;
     text-transform: uppercase;
-    color: #666;
+    color: var(--bs-secondary-color, #666);
 }
 
 .kwtsms-dashboard .card-body .h2 {
@@ -17,11 +18,20 @@
 
 /* Gateway status indicators */
 .kwtsms-status-connected {
-    color: #28a745;
+    color: var(--bs-success, #28a745);
 }
 
 .kwtsms-status-disconnected {
-    color: #dc3545;
+    color: var(--bs-danger, #dc3545);
+}
+
+/* 2026-12-06 07:02 +03: --bs-success/--bs-danger stay dark in dark mode (low contrast); use the light emphasis tones there, #2225. */
+[data-bs-theme="dark"] .kwtsms-status-connected {
+    color: var(--bs-success-text-emphasis);
+}
+
+[data-bs-theme="dark"] .kwtsms-status-disconnected {
+    color: var(--bs-danger-text-emphasis);
 }
 
 /* Template edit area */
@@ -32,7 +42,7 @@
 
 .kwtsms-template-edit .kwtsms-char-count {
     font-size: 0.8rem;
-    color: #666;
+    color: var(--bs-secondary-color, #666);
 }
 
 /* Logs table */
@@ -41,6 +51,7 @@
 }
 
 /* Status badges */
+/* 2026-12-06 07:02 +03: saturated fills with their own text colour read in both modes; kept literal on purpose, #2225. */
 .kwtsms-badge-sent {
     background-color: #28a745;
     color: #fff;
@@ -73,7 +84,7 @@
     padding: 0.2em 0.5em;
     margin: 0.1em;
     font-size: 0.8rem;
-    background-color: #e9ecef;
+    background-color: var(--bs-secondary-bg, #e9ecef);
     border-radius: 0.25rem;
 }
 
@@ -89,8 +100,8 @@
     margin: 0.1em;
     font-size: 0.8rem;
     font-family: monospace;
-    background-color: #f0f0f0;
-    border: 1px solid #ddd;
+    background-color: var(--bs-tertiary-bg, #f0f0f0);
+    border: 1px solid var(--bs-border-color, #ddd);
     border-radius: 0.2rem;
     cursor: default;
 }
@@ -115,21 +126,22 @@
 }
 
 /* Branding accent on active tab */
+/* 2026-12-06 07:02 +03: brand orange accent, same in both modes, #2225. */
 .nav-tabs .nav-link.active {
     border-bottom-color: #ffa200;
 }
 
 /* Log detail rows */
 .kwtsms-log-detail {
-    background-color: #f8f9fa;
+    background-color: var(--bs-tertiary-bg, #f8f9fa);
 }
 
 .kwtsms-log-detail pre {
     max-height: 200px;
     overflow-y: auto;
     font-size: 0.8rem;
-    background-color: #fff;
+    background-color: var(--bs-body-bg, #fff);
     padding: 0.5rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: 0.25rem;
 }
