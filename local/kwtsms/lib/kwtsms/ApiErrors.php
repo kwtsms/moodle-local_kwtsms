@@ -125,6 +125,11 @@ class ApiErrors
             'description' => 'No active coverage found.',
             'action' => 'Contact kwtSMS support.',
         ],
+        // 2026-12-10 10:21 +03: ERR037 added (live 2027-01-01), #466
+        'ERR037' => [
+            'description' => 'HTTPS required: plain http is no longer accepted.',
+            'action' => 'Use https://www.kwtsms.com/API/ (HTTPS). Plain http is refused from 2027-01-01.',
+        ],
         'ERR_INVALID_INPUT' => [
             'description' => 'One or more phone numbers are invalid.',
             'action' => 'See details above.',
