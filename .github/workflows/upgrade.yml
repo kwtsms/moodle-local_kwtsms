@@ -1,0 +1,159 @@
+# Upgrade test: installs Moodle with the last released plugin (tag below), saves settings and SMS log rows, then
+# replaces the plugin with this branch's code and runs admin/cli/upgrade.php. Checks that credits_used becomes a
+# number with 4 decimals, that settings and old rows are kept, and that a decimal credit value (2.5) is stored.
+# Nothing is sent; no kwtSMS login is used.
+name: Upgrade from release
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - local/kwtsms/db/**
+      - local/kwtsms/version.php
+      - .github/workflows/upgrade.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RELEASED_TAG: v1.0.3
+
+jobs:
+  upgrade:
+    name: Release -> branch / ${{ matrix.moodle-branch }} / ${{ matrix.database }}
+    runs-on: ubuntu-22.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: 'postgres'
+          POSTGRES_HOST_AUTH_METHOD: 'trust'
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 3
+      mariadb:
+        image: mariadb:10
+        env:
+          MYSQL_USER: 'root'
+          MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+          MYSQL_CHARACTER_SET_SERVER: "utf8mb4"
+          MYSQL_COLLATION_SERVER: "utf8mb4_unicode_ci"
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval 10s --health-timeout 5s --health-retries 3
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.3'
+            moodle-branch: 'MOODLE_405_STABLE'
+            database: pgsql
+          - php: '8.3'
+            moodle-branch: 'MOODLE_405_STABLE'
+            database: mariadb
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+        with:
+          path: repo
+          fetch-depth: 0
+
+      - name: Released plugin
+        run: git -C repo worktree add "$GITHUB_WORKSPACE/released" "$RELEASED_TAG"
+
+      - name: Setup PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          ini-values: max_input_vars=5000
+          coverage: none
+
+      - name: Initialise moodle-plugin-ci
+        run: |
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+          echo $(cd ci/bin; pwd) >> $GITHUB_PATH
+          echo $(cd ci/vendor/bin; pwd) >> $GITHUB_PATH
+          sudo locale-gen en_AU.UTF-8
+
+      # --no-init skips the PHPUnit and Behat sites; the normal site is installed by install_database.php below.
+      - name: Install Moodle with the released plugin
+        run: |
+          moodle-plugin-ci install --plugin ./released/local/kwtsms --db-host=127.0.0.1 --no-init
+          php moodle/admin/cli/install_database.php --agree-license --fullname=CI --shortname=CI \
+            --adminemail=ci@example.com --adminpass="Ci-$(openssl rand -hex 8)!"
+        env:
+          DB: ${{ matrix.database }}
+          MOODLE_BRANCH: ${{ matrix.moodle-branch }}
+
+      - name: Write the check script
+        run: |
+          cat > "$RUNNER_TEMP/check.php" <<'PHP'
+          <?php
+          define('CLI_SCRIPT', true);
+          require(getenv('GITHUB_WORKSPACE') . '/moodle/config.php');
+          $mode = $argv[1];
+          if ($mode === 'seed') {
+              set_config('api_username', 'testuser', 'local_kwtsms');
+              set_config('sender_id', 'KWT-SMS', 'local_kwtsms');
+              set_config('test_mode', 1, 'local_kwtsms');
+              foreach ([1, 2] as $n) {
+                  $DB->insert_record('local_kwtsms_log', (object) ['userid' => 0, 'recipient_phone' => '9659000000' . $n,
+                      'message' => 'old row ' . $n, 'template_id' => 0, 'event_type' => 'test', 'sender_id' => 'KWT-SMS',
+                      'status' => 'test', 'credits_used' => $n, 'test_mode' => 1, 'timecreated' => time()]);
+              }
+              exit(0);
+          }
+          if ($mode === 'snapshot') {
+              $cfg = (array) get_config('local_kwtsms');
+              foreach (array_keys($cfg) as $k) {
+                  if ($k === 'version' || preg_match('/pass|token|secret/i', $k)) {
+                      unset($cfg[$k]);
+                  }
+              }
+              ksort($cfg);
+              $rows = [];
+              foreach ($DB->get_records('local_kwtsms_log', null, 'id') as $r) {
+                  $rows[] = [$r->id, $r->recipient_phone, (int) round((float) $r->credits_used)];
+              }
+              echo json_encode(['config' => $cfg, 'rows' => $rows]), "\n";
+              exit(0);
+          }
+          if ($mode === 'column') {
+              $c = $DB->get_columns('local_kwtsms_log', false)['credits_used'];
+              echo "credits_used meta_type={$c->meta_type} max_length={$c->max_length} scale={$c->scale}\n";
+              echo 'plugin version=', get_config('local_kwtsms', 'version'), "\n";
+              exit(0);
+          }
+          if ($mode === 'decimal') {
+              $id = $DB->insert_record('local_kwtsms_log', (object) ['userid' => 0, 'recipient_phone' => '96590000003',
+                  'message' => 'decimal row', 'template_id' => 0, 'event_type' => 'test', 'sender_id' => 'KWT-SMS',
+                  'status' => 'test', 'credits_used' => 2.5, 'test_mode' => 1, 'timecreated' => time()]);
+              $back = (float) $DB->get_field('local_kwtsms_log', 'credits_used', ['id' => $id]);
+              echo 'credits_used read back: ', $back, "\n";
+              exit($back === 2.5 ? 0 : 1);
+          }
+          exit(2);
+          PHP
+
+      - name: Before the upgrade
+        run: |
+          php "$RUNNER_TEMP/check.php" seed
+          php "$RUNNER_TEMP/check.php" column | tee before-column.txt
+          grep -q 'meta_type=I' before-column.txt
+          php "$RUNNER_TEMP/check.php" snapshot | tee before.json
+
+      - name: Replace the plugin with this branch and upgrade
+        run: |
+          rm -rf moodle/local/kwtsms
+          cp -r repo/local/kwtsms moodle/local/kwtsms
+          php moodle/admin/cli/upgrade.php --non-interactive --allow-unstable
+
+      - name: After the upgrade
+        run: |
+          php "$RUNNER_TEMP/check.php" column | tee after-column.txt
+          grep -q 'meta_type=N max_length=10 scale=4' after-column.txt
+          grep -q "plugin version=$(sed -n 's/^\$plugin->version *= *\([0-9]*\);.*/\1/p' repo/local/kwtsms/version.php)" after-column.txt
+          php "$RUNNER_TEMP/check.php" snapshot | tee after.json
+          diff before.json after.json
+          php "$RUNNER_TEMP/check.php" decimal
