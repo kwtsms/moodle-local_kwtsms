@@ -217,7 +217,7 @@ class manager {
 
         // Step 11. Update cached balance from response if present.
         if (isset($response['balance-after'])) {
-            // float, the API may return decimal credits; (int) cut 0.5 to 0.
+            // Float: the API may return decimal credits; (int) cut 0.5 to 0.
             $cachedata = [
                 'balance'   => (float) $response['balance-after'],
                 'timestamp' => time(),
@@ -230,7 +230,7 @@ class manager {
         $status = $ok ? 'sent' : 'failed';
         $errorcode = $response['code'] ?? null;
         $apiresponse = api_client::sanitize_response($response);
-        // float, the API may return decimal credits; (int) cut 0.5 to 0.
+        // Float: the API may return decimal credits; (int) cut 0.5 to 0.
         $credits = (float) ($response['points-charged'] ?? 0);
 
         // Calculate per-phone credits (distribute evenly).

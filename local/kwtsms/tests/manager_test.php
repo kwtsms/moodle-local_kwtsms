@@ -34,7 +34,7 @@ namespace local_kwtsms;
  * @covers \local_kwtsms\manager
  */
 final class manager_test extends \advanced_testcase {
-    // sample number moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
+    // Sample number moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
     // sample belonged to a real person; every send here is skipped before the API.
 
     /**

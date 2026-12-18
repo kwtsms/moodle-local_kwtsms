@@ -73,7 +73,7 @@ class api_client {
             $senderid ? (string) $senderid : 'KWT-SMS',
             !empty($testmode),
             '', // Disable file logging; Moodle uses its own logging.
-            self::app_name() // app token for the User-Agent.
+            self::app_name() // App token for the User-Agent.
         );
 
         return self::$client;
@@ -311,7 +311,7 @@ class api_client {
      * @return float The available balance, or 0.
      */
     public static function get_cached_balance(): float {
-        // float, the API may return decimal credits; (int) cut 0.5 to 0.
+        // Float: the API may return decimal credits; (int) cut 0.5 to 0.
         $json = self::get_cache('balance');
         if ($json === null) {
             return 0;
@@ -406,7 +406,7 @@ class api_client {
      * @return float The available balance.
      */
     private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): float {
-        // float, the API may return decimal credits; (int) cut 0.5 to 0.
+        // Float: the API may return decimal credits; (int) cut 0.5 to 0.
         [$ok, $balance, $error] = $client->verify();
         if ($ok) {
             $cachedata = [

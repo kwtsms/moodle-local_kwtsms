@@ -54,7 +54,7 @@ $templatecontext = [
 
 if ($isconnected) {
     $username = (string) (get_config('local_kwtsms', 'api_username') ?: '');
-    // float, the API may return decimal credits; (int) cut 0.5 to 0.
+    // Float: the API may return decimal credits; (int) cut 0.5 to 0.
     $balance = api_client::get_cached_balance();
     $senderids = api_client::get_cached_senderids() ?: [];
     $currentsenderid = (string) (get_config('local_kwtsms', 'sender_id') ?: '');

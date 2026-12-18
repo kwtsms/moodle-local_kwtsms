@@ -30,7 +30,7 @@ namespace local_kwtsms;
  * @covers \local_kwtsms\phone_utils
  */
 final class phone_utils_test extends \advanced_testcase {
-    // sample numbers moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
+    // Sample numbers moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
     // sample belonged to a real person; no test here needs real Kuwait digits.
 
     /**

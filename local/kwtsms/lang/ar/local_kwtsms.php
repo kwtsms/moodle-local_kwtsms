@@ -22,7 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// Sender ID AR term (اسم المرسل)
 $string['active_coverage'] = 'التغطية النشطة';
 $string['active_sender_id'] = 'اسم المرسل النشط';
 $string['admin_alerts'] = 'تنبيهات المشرفين';

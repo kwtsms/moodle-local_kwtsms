@@ -32,7 +32,7 @@ function xmldb_local_kwtsms_upgrade($oldversion) {
     global $DB;
     $dbman = $DB->get_manager();
 
-    // credits_used becomes number(10,4) so decimal credits are kept.
+    // The credits_used field becomes number(10,4) so decimal credits are kept.
     if ($oldversion < 2026120300) {
         $table = new xmldb_table('local_kwtsms_log');
         $field = new xmldb_field('credits_used', XMLDB_TYPE_NUMBER, '10, 4', null, XMLDB_NOTNULL, null, '0', 'error_code');
