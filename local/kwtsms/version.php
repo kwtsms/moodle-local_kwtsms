@@ -25,9 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 // 1.0.3 (User-Agent, placeholder number, docs).
-// 1.0.4 (tested on Moodle 5.3, coding standard fixes) / PASS.
-// 2026120300 for the credits_used upgrade step; release stays 1.0.4 (not yet tagged).
-// 2026120600 for the light/dark styles.css; release stays 1.0.4 (not yet tagged).
+// 1.0.4 (tested on Moodle 5.3, coding standard fixes, decimal credits upgrade step, light/dark styles.css).
 $plugin->version   = 2026122000;
 $plugin->requires  = 2023100900;      // Moodle 4.3+.
 $plugin->component = 'local_kwtsms';
