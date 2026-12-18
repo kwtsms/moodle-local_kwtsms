@@ -8,7 +8,7 @@ jobs:
 
     services:
       postgres:
-        # 2026-11-15 17:56 +03: 16 -> 17, Moodle 5.3 requires PostgreSQL 17; job 13
+        # 16 -> 17, Moodle 5.3 requires PostgreSQL 17;
         image: postgres:17
         env:
           POSTGRES_USER: 'postgres'
@@ -53,10 +53,10 @@ jobs:
           - php: '8.3'
             moodle-branch: 'MOODLE_502_STABLE'
             database: pgsql
-          # 2026-11-15 17:45 +03: Moodle 5.3 (5.3.1, 2026-11-12) added; weekly upstream check, job 13
+          # Moodle 5.3 (5.3.1) added; weekly upstream check
           - php: '8.3'
             moodle-branch: 'MOODLE_503_STABLE'
-            # 2026-11-15 17:52 +03: pgsql, Moodle 5.3 needs MariaDB 11.4+ and the service is mariadb:10; job 13
+            # pgsql, Moodle 5.3 needs MariaDB 11.4+ and the service is mariadb:10;
             database: pgsql
 
     steps:

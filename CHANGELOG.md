@@ -4,11 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [1.0.4] - 2026-12-01
+## [1.0.4] - 2026-12-20
 
 ### Changed
+- Error code ERR037 (HTTPS required).
+- Arabic: Sender ID wording matches the kwtSMS portal, including the public sender KWT-SMS.
+- The admin pages follow Moodle's light or dark colour mode by themselves (Moodle 5.x Boost colour mode); older Moodle versions keep today's look.
 - Tested on Moodle 4.3 to 5.3.
 - Small code clean-ups for the latest Moodle coding checks. No change to how the plugin works.
+
+### Fixed
+- Decimal credit values from the kwtSMS API are kept (balance, credits charged, SMS log); before, a balance of 0.5 read as 0 and stopped sending. The Moodle upgrade changes the log column.
 
 ## [1.0.3] - 2026-11-07
 

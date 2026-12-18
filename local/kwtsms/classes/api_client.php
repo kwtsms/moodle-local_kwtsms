@@ -73,7 +73,7 @@ class api_client {
             $senderid ? (string) $senderid : 'KWT-SMS',
             !empty($testmode),
             '', // Disable file logging; Moodle uses its own logging.
-            self::app_name() // 2026-11-05 14:51 +03: app token for the User-Agent, #939.
+            self::app_name() // App token for the User-Agent.
         );
 
         return self::$client;
@@ -82,8 +82,8 @@ class api_client {
     /**
      * Product token sent as the kwtsms-php app_name (User-Agent): "kwtsms-moodle/<release in version.php>".
      *
-     * 2026-11-05 14:51 +03: added so kwtSMS can count accounts per integration (name and version only,
-     * no personal data); the release is read from version.php, not typed twice, #939.
+     * added so kwtSMS can count accounts per integration (name and version only,
+     * no personal data); the release is read from version.php, not typed twice.
      *
      * @return string
      */
@@ -142,7 +142,7 @@ class api_client {
      */
     public static function login(string $username, string $password): array {
         // Create a temporary client to verify credentials via the balance endpoint.
-        // 2026-11-05 14:51 +03: app token for the User-Agent, #939.
+        // App token for the User-Agent.
         $tempclient = new \KwtSMS\KwtSMS($username, $password, 'KWT-SMS', false, '', self::app_name());
 
         // The verify() method calls the balance endpoint to validate credentials.
@@ -179,7 +179,7 @@ class api_client {
 
         return [
             'success' => true,
-            'balance' => (int) $balance,
+            'balance' => (float) $balance,
             'error' => null,
         ];
     }
@@ -243,7 +243,7 @@ class api_client {
 
         return [
             'success' => true,
-            'balance' => (int) $balance,
+            'balance' => (float) $balance,
             'error' => null,
         ];
     }
@@ -308,9 +308,10 @@ class api_client {
      * Parses the cached balance JSON and returns the available balance,
      * or 0 if no cached data exists.
      *
-     * @return int The available balance, or 0.
+     * @return float The available balance, or 0.
      */
-    public static function get_cached_balance(): int {
+    public static function get_cached_balance(): float {
+        // Float: the API may return decimal credits; (int) cut 0.5 to 0.
         $json = self::get_cache('balance');
         if ($json === null) {
             return 0;
@@ -321,7 +322,7 @@ class api_client {
             return 0;
         }
 
-        return (int) ($data['balance'] ?? 0);
+        return (float) ($data['balance'] ?? 0);
     }
 
     /**
@@ -402,9 +403,10 @@ class api_client {
      * Fetch balance from the API and cache the response.
      *
      * @param \KwtSMS\KwtSMS $client The API client instance.
-     * @return int The available balance.
+     * @return float The available balance.
      */
-    private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): int {
+    private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): float {
+        // Float: the API may return decimal credits; (int) cut 0.5 to 0.
         [$ok, $balance, $error] = $client->verify();
         if ($ok) {
             $cachedata = [
@@ -413,7 +415,7 @@ class api_client {
                 'timestamp' => time(),
             ];
             self::set_cache('balance', json_encode($cachedata));
-            return (int) $balance;
+            return (float) $balance;
         }
 
         return 0;

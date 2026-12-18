@@ -24,9 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// 2026-11-07 02:54 +03: 1.0.3 (User-Agent, placeholder number, docs). int-rerelease-number
-// 2026-12-01 11:21 +03: 1.0.4 (tested on Moodle 5.3, coding standard fixes), #968 / #2028 PASS.
-$plugin->version   = 2026120100;
+// 1.0.3 (User-Agent, placeholder number, docs).
+// 1.0.4 (tested on Moodle 5.3, coding standard fixes, decimal credits upgrade step, light/dark styles.css).
+$plugin->version   = 2026122000;
 $plugin->requires  = 2023100900;      // Moodle 4.3+.
 $plugin->component = 'local_kwtsms';
 $plugin->maturity  = MATURITY_BETA;

@@ -1,6 +1,4 @@
 # FILE:      .github/workflows/release.yml
-# CREATED:   2026-11-07 17:09 +03
-# TASK:      release-zips-ci (manager #1060 q1: a release must not need the maintainer laptop)
 # AUTHOR:    M Alhassoun
 # WHAT:      On a v* tag, builds local_kwtsms-<tag>.zip (root folder kwtsms/, the layout Moodle's plugin installer and
 #            the plugins directory expect) from local/kwtsms and attaches it to the GitHub release of that tag, creating
@@ -9,7 +7,7 @@
 #            entries as the published local_kwtsms-v1.0.3.zip.
 # USAGE:     git push origin vX.Y.Z (after the approval card).
 # DEPENDS:   GITHUB_TOKEN; contents: write only in the tag job.
-# CHANGELOG: 2026-12-01 11:21 +03 M Alhassoun, #2028 (security L1, L2): read-only token by default, write only in the
+# CHANGELOG: M Alhassoun (security L1, L2): read-only token by default, write only in the
 #            tag job; actions/checkout pinned to the v4.4.0 commit with persist-credentials: false.
 name: Release zip
 
@@ -19,7 +17,7 @@ on:
   pull_request:
     branches: [main]
 
-# 2026-12-01 11:21 +03: read-only by default; only the tag job gets contents: write (#2028 L1)
+# read-only by default; only the tag job gets contents: write L1)
 permissions:
   contents: read
 
@@ -28,7 +26,7 @@ jobs:
     if: ${{ !startsWith(github.ref, 'refs/tags/') }}
     runs-on: ubuntu-latest
     steps:
-      # 2026-12-01 11:21 +03: pinned to v4.4.0 commit, token not kept in .git/config (#2028 L2)
+      # pinned to v4.4.0 commit, token not kept in .git/config L2)
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
