@@ -1,7 +1,7 @@
 # Upgrade test: installs Moodle with the last released plugin (tag below), saves settings and SMS log rows, then
 # replaces the plugin with this branch's code and runs admin/cli/upgrade.php. Checks that credits_used becomes a
 # number with 4 decimals, that settings and old rows are kept, and that a decimal credit value (2.5) is stored.
-# Nothing is sent; no kwtSMS login is used.
+# Then, on pgsql only, one SMS through manager::send() with test=1 to the test number (repository secrets; forks skip).
 name: Upgrade from release
 
 on:
@@ -98,7 +98,7 @@ jobs:
               set_config('sender_id', 'KWT-SMS', 'local_kwtsms');
               set_config('test_mode', 1, 'local_kwtsms');
               foreach ([1, 2] as $n) {
-                  $DB->insert_record('local_kwtsms_log', (object) ['userid' => 0, 'recipient_phone' => '9659000000' . $n,
+                  $DB->insert_record('local_kwtsms_log', (object) ['userid' => 0, 'recipient_phone' => '9991234567' . $n,
                       'message' => 'old row ' . $n, 'template_id' => 0, 'event_type' => 'test', 'sender_id' => 'KWT-SMS',
                       'status' => 'test', 'credits_used' => $n, 'test_mode' => 1, 'timecreated' => time()]);
               }
@@ -126,12 +126,37 @@ jobs:
               exit(0);
           }
           if ($mode === 'decimal') {
-              $id = $DB->insert_record('local_kwtsms_log', (object) ['userid' => 0, 'recipient_phone' => '96590000003',
+              $id = $DB->insert_record('local_kwtsms_log', (object) ['userid' => 0, 'recipient_phone' => '99912345673',
                   'message' => 'decimal row', 'template_id' => 0, 'event_type' => 'test', 'sender_id' => 'KWT-SMS',
                   'status' => 'test', 'credits_used' => 2.5, 'test_mode' => 1, 'timecreated' => time()]);
               $back = (float) $DB->get_field('local_kwtsms_log', 'credits_used', ['id' => $id]);
               echo 'credits_used read back: ', $back, "\n";
               exit($back === 2.5 ? 0 : 1);
+          }
+          if ($mode === 'live') {
+              // One test=1 send through manager::send(), the plugin's own path. Prints no number and no login.
+              \core\session\manager::set_user(get_admin());
+              set_config('gateway_enabled', 1, 'local_kwtsms');
+              set_config('test_mode', 1, 'local_kwtsms');
+              set_config('default_country_code', '965', 'local_kwtsms');
+              $login = \local_kwtsms\api_client::login((string) getenv('KWTSMS_USERNAME'), (string) getenv('KWTSMS_PASSWORD'));
+              if (empty($login['success'])) {
+                  echo "login failed\n";
+                  exit(1);
+              }
+              \local_kwtsms\api_client::reload();
+              $ids = \local_kwtsms\api_client::get_cached_senderids();
+              set_config('sender_id', $ids[0] ?? 'KWT-SMS', 'local_kwtsms');
+              \local_kwtsms\api_client::reset_client();
+              $last = (int) $DB->get_field_sql('SELECT MAX(id) FROM {local_kwtsms_log}');
+              \local_kwtsms\manager::send([(string) getenv('KWTSMS_TEST_NUMBER')], 'QA-moodle-ci ' . gmdate('YmdHi'), 'ci_live');
+              $row = $DB->get_record_sql('SELECT * FROM {local_kwtsms_log} WHERE id > ? ORDER BY id DESC', [$last], IGNORE_MULTIPLE);
+              $resp = json_decode((string) ($row->api_response ?? ''), true) ?: [];
+              echo json_encode(['status' => $row->status ?? '', 'test_mode' => $row->test_mode ?? '',
+                  'credits_used' => $row->credits_used ?? '', 'result' => $resp['result'] ?? '',
+                  'msg-id' => $resp['msg-id'] ?? '', 'points-charged' => $resp['points-charged'] ?? ''],
+                  JSON_UNESCAPED_SLASHES), "\n";
+              exit(($resp['result'] ?? '') === 'OK' && (int) ($row->test_mode ?? 0) === 1 ? 0 : 1);
           }
           exit(2);
           PHP
@@ -157,3 +182,13 @@ jobs:
           php "$RUNNER_TEMP/check.php" snapshot | tee after.json
           diff before.json after.json
           php "$RUNNER_TEMP/check.php" decimal
+
+      - name: One live send through the plugin (test=1)
+        if: matrix.database == 'pgsql'
+        env:
+          KWTSMS_USERNAME: ${{ secrets.KWTSMS_USERNAME }}
+          KWTSMS_PASSWORD: ${{ secrets.KWTSMS_PASSWORD }}
+          KWTSMS_TEST_NUMBER: ${{ secrets.KWTSMS_TEST_NUMBER }}
+        run: |
+          if [ -z "$KWTSMS_USERNAME" ] || [ -z "$KWTSMS_TEST_NUMBER" ]; then echo "No credentials (fork?): skipped"; exit 0; fi
+          php "$RUNNER_TEMP/check.php" live

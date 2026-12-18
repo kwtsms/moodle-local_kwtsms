@@ -142,7 +142,7 @@ class api_client {
      */
     public static function login(string $username, string $password): array {
         // Create a temporary client to verify credentials via the balance endpoint.
-        // app token for the User-Agent.
+        // App token for the User-Agent.
         $tempclient = new \KwtSMS\KwtSMS($username, $password, 'KWT-SMS', false, '', self::app_name());
 
         // The verify() method calls the balance endpoint to validate credentials.
