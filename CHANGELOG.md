@@ -8,7 +8,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Error code ERR037 (HTTPS required).
-- Arabic: Sender ID wording matches the kwtSMS portal.
+- Arabic: Sender ID wording matches the kwtSMS portal, including the public sender KWT-SMS.
 - The admin pages follow Moodle's light or dark colour mode by themselves (Moodle 5.x Boost colour mode); older Moodle versions keep today's look.
 - Tested on Moodle 4.3 to 5.3.
 - Small code clean-ups for the latest Moodle coding checks. No change to how the plugin works.
