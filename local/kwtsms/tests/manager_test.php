@@ -34,8 +34,8 @@ namespace local_kwtsms;
  * @covers \local_kwtsms\manager
  */
 final class manager_test extends \advanced_testcase {
-    // 2026-11-05 11:08 +03: sample number moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
-    // sample belonged to a real person; every send here is skipped before the API, int-testnumber.
+    // sample number moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
+    // sample belonged to a real person; every send here is skipped before the API.
 
     /**
      * Set up each test with a fresh Moodle state.

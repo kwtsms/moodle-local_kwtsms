@@ -73,7 +73,7 @@ class api_client {
             $senderid ? (string) $senderid : 'KWT-SMS',
             !empty($testmode),
             '', // Disable file logging; Moodle uses its own logging.
-            self::app_name() // 2026-11-05 14:51 +03: app token for the User-Agent, #939.
+            self::app_name() // app token for the User-Agent.
         );
 
         return self::$client;
@@ -82,8 +82,8 @@ class api_client {
     /**
      * Product token sent as the kwtsms-php app_name (User-Agent): "kwtsms-moodle/<release in version.php>".
      *
-     * 2026-11-05 14:51 +03: added so kwtSMS can count accounts per integration (name and version only,
-     * no personal data); the release is read from version.php, not typed twice, #939.
+     * added so kwtSMS can count accounts per integration (name and version only,
+     * no personal data); the release is read from version.php, not typed twice.
      *
      * @return string
      */
@@ -142,7 +142,7 @@ class api_client {
      */
     public static function login(string $username, string $password): array {
         // Create a temporary client to verify credentials via the balance endpoint.
-        // 2026-11-05 14:51 +03: app token for the User-Agent, #939.
+        // app token for the User-Agent.
         $tempclient = new \KwtSMS\KwtSMS($username, $password, 'KWT-SMS', false, '', self::app_name());
 
         // The verify() method calls the balance endpoint to validate credentials.
@@ -311,7 +311,7 @@ class api_client {
      * @return float The available balance, or 0.
      */
     public static function get_cached_balance(): float {
-        // 2026-12-03 22:02 +03: float, the API may return decimal credits; (int) cut 0.5 to 0 (#2172).
+        // float, the API may return decimal credits; (int) cut 0.5 to 0.
         $json = self::get_cache('balance');
         if ($json === null) {
             return 0;
@@ -406,7 +406,7 @@ class api_client {
      * @return float The available balance.
      */
     private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): float {
-        // 2026-12-03 22:02 +03: float, the API may return decimal credits; (int) cut 0.5 to 0 (#2172).
+        // float, the API may return decimal credits; (int) cut 0.5 to 0.
         [$ok, $balance, $error] = $client->verify();
         if ($ok) {
             $cachedata = [

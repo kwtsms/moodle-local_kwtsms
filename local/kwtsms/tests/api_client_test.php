@@ -60,7 +60,7 @@ final class api_client_test extends \advanced_testcase {
     /**
      * Test that the User-Agent app token is kwtsms-moodle/<release from version.php>.
      *
-     * 2026-11-05 14:51 +03: added with api_client::app_name(), #939.
+     * added with api_client::app_name().
      */
     public function test_app_name_uses_plugin_release(): void {
         $release = \core_plugin_manager::instance()->get_plugin_info('local_kwtsms')->release;
@@ -144,7 +144,7 @@ final class api_client_test extends \advanced_testcase {
     /**
      * Test that a decimal cached balance is kept, not cut to a whole number.
      *
-     * 2026-12-03 22:03 +03: decimal credits (#2172).
+     * decimal credits.
      */
     public function test_get_cached_balance_keeps_decimals(): void {
         api_client::set_cache('balance', json_encode(['balance' => 0.5, 'purchased' => 1000]));

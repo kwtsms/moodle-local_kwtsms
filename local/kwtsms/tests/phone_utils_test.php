@@ -30,8 +30,8 @@ namespace local_kwtsms;
  * @covers \local_kwtsms\phone_utils
  */
 final class phone_utils_test extends \advanced_testcase {
-    // 2026-11-05 11:08 +03: sample numbers moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
-    // sample belonged to a real person; no test here needs real Kuwait digits, int-testnumber.
+    // sample numbers moved to 99912345678 (E.164 code 999 is unassigned), the old Kuwait
+    // sample belonged to a real person; no test here needs real Kuwait digits.
 
     /**
      * Test that normalize strips +, 00, spaces, dashes, and parentheses.

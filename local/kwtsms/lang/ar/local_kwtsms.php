@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// 2026-12-06 11:08 +03: Sender ID AR term (اسم المرسل), kwtsms-terms
+// Sender ID AR term (اسم المرسل)
 $string['active_coverage'] = 'التغطية النشطة';
 $string['active_sender_id'] = 'اسم المرسل النشط';
 $string['admin_alerts'] = 'تنبيهات المشرفين';

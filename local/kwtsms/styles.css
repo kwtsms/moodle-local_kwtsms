@@ -1,4 +1,4 @@
-/* 2026-12-06 07:02 +03: light AND dark, colours follow the Boost colour mode (Bootstrap 5.3 --bs-* vars switch under [data-bs-theme="dark"]); old literal = fallback for Moodle 4.x, #2225. */
+/* light AND dark, colours follow the Boost colour mode (Bootstrap 5.3 --bs-* vars switch under [data-bs-theme="dark"]); old literal = fallback for Moodle 4.x. */
 /* kwtSMS plugin styles */
 
 /* Dashboard cards */
@@ -25,7 +25,7 @@
     color: var(--bs-danger, #dc3545);
 }
 
-/* 2026-12-06 07:02 +03: --bs-success/--bs-danger stay dark in dark mode (low contrast); use the light emphasis tones there, #2225. */
+/* --bs-success/--bs-danger stay dark in dark mode (low contrast); use the light emphasis tones there. */
 [data-bs-theme="dark"] .kwtsms-status-connected {
     color: var(--bs-success-text-emphasis);
 }
@@ -51,7 +51,7 @@
 }
 
 /* Status badges */
-/* 2026-12-06 07:02 +03: saturated fills with their own text colour read in both modes; kept literal on purpose, #2225. */
+/* saturated fills with their own text colour read in both modes; kept literal on purpose. */
 .kwtsms-badge-sent {
     background-color: #28a745;
     color: #fff;
@@ -126,7 +126,7 @@
 }
 
 /* Branding accent on active tab */
-/* 2026-12-06 07:02 +03: brand orange accent, same in both modes, #2225. */
+/* brand orange accent, same in both modes. */
 .nav-tabs .nav-link.active {
     border-bottom-color: #ffa200;
 }
