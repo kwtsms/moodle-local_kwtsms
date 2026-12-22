@@ -125,6 +125,18 @@ class ApiErrors
             'description' => 'No active coverage found.',
             'action' => 'Contact kwtSMS support.',
         ],
+        'ERR034' => [
+            'description' => 'Your IP is a banned proxy or VPN.',
+            'action' => 'Send from a normal connection.',
+        ],
+        'ERR035' => [
+            'description' => 'Daily international SMS limit reached.',
+            'action' => 'Wait until the daily limit resets, or contact kwtSMS support.',
+        ],
+        'ERR036' => [
+            'description' => 'Emoji are not supported.',
+            'action' => 'Remove emoji from the message and try again.',
+        ],
         // ERR037 added (live 2027-01-01)
         'ERR037' => [
             'description' => 'HTTPS required: plain http is no longer accepted.',
