@@ -87,6 +87,9 @@ final class phone_utils_test extends \advanced_testcase {
         $this->assertEquals('96550000000', phone_utils::normalize('96550000000', '965'));
         $this->assertEquals('966551234567', phone_utils::normalize('0551234567', '966'));
         $this->assertEquals('447700900123', phone_utils::normalize('+44 7700900123', '965'));
+        foreach (['+29800000', '0029800000', ' (+298) 00000'] as $full) {
+            $this->assertEquals('29800000', phone_utils::normalize($full, '965'));
+        }
         $this->assertEquals('', phone_utils::normalize('', '965'));
         $this->assertEquals('12345', phone_utils::normalize('12345', '965'));
     }

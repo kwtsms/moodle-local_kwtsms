@@ -61,6 +61,9 @@ class phone_utils {
         // Step 1: convert Arabic-Indic digits to Latin.
         $phone = strtr($phone, self::ARABIC_DIGIT_MAP);
 
+        // A number written with + or 00 already has its country code.
+        $international = (bool) preg_match('/^[^0-9]*(\+|00)/', $phone);
+
         // Step 2: strip all non-digit characters.
         $phone = preg_replace('/\D/', '', $phone);
 
@@ -70,9 +73,11 @@ class phone_utils {
         }
 
         // Step 4: if country code given and number starts with "0", replace leading 0 with country code.
-        if ($countrycode !== '' && isset($phone[0]) && $phone[0] === '0') {
+        if ($international || $countrycode === '') {
+            return $phone;
+        } else if (isset($phone[0]) && $phone[0] === '0') {
             $phone = $countrycode . substr($phone, 1);
-        } else if ($countrycode !== '' && strlen($phone) >= 7 && strlen($phone) <= 9) {
+        } else if (strlen($phone) >= 7 && strlen($phone) <= 9) {
             // Local numbers can start like a country code; under 7 digits is not a phone number.
             $phone = $countrycode . $phone;
         }
