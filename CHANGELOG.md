@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - Names in SMS are sent without links and are cut to 30 characters.
+- The low balance SMS is sent once, until the balance is back above the limit.
 
 ## [1.0.4] - 2026-12-20
 

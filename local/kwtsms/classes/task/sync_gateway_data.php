@@ -50,7 +50,7 @@ class sync_gateway_data extends \core\task\scheduled_task {
      * 1. Checks that the gateway is enabled and configured.
      * 2. Reloads balance, sender IDs, and coverage from the API.
      * 3. If balance is below the low_balance_threshold, sends an SMS alert
-     *    to the configured admin phone numbers.
+     *    to the configured admin phone numbers, once until the balance recovers.
      *
      * @return void
      */
@@ -77,7 +77,9 @@ class sync_gateway_data extends \core\task\scheduled_task {
 
         // Check low balance threshold.
         $threshold = (int) get_config('local_kwtsms', 'low_balance_threshold');
-        if ($threshold > 0 && $balance < $threshold) {
+        if ($threshold <= 0 || $balance >= $threshold) {
+            unset_config('low_balance_alerted', 'local_kwtsms');
+        } else if (!get_config('local_kwtsms', 'low_balance_alerted')) {
             $adminphones = get_config('local_kwtsms', 'admin_phones');
             if (empty($adminphones)) {
                 mtrace('kwtSMS: low balance detected but no admin phones configured.');
@@ -94,6 +96,8 @@ class sync_gateway_data extends \core\task\scheduled_task {
             $sitename = format_string(get_site()->shortname);
             $message = "Low SMS balance alert: {$balance} credits remaining (threshold: {$threshold}). - {$sitename}";
 
+            // One alert until the balance is back above the threshold. Saved before the send, so a stopped run does not repeat it.
+            set_config('low_balance_alerted', 1, 'local_kwtsms');
             manager::send($phones, $message, 'low_balance_alert', 0, 0);
             mtrace('kwtSMS: low balance alert sent to ' . count($phones) . ' admin phone(s).');
         }
