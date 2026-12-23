@@ -99,7 +99,7 @@ $string['help_setup_step_gateway'] = 'أدخل اسم مستخدم وكلمة م
 $string['help_setup_step_integrations'] = 'تفعيل أو تعطيل إشعارات الرسائل لكل نوع حدث (التسجيل، الدرجات، إكمال المقرر، إلخ).';
 $string['help_setup_step_settings'] = 'فعّل البوابة، اختر لغة الرسائل الافتراضية، هيّئ أرقام المشرفين، وحدّد عتبة الرصيد المنخفض.';
 $string['help_setup_step_templates'] = 'خصّص قوالب الرسائل الإنجليزية والعربية لكل حدث. استخدم المتغيرات لتخصيص الرسائل.';
-$string['help_setup_testmode_note'] = 'يُوصى بتفعيل <strong>وضع الاختبار</strong> في الإعدادات أثناء الإعداد الأولي. وضع الاختبار يرسل الرسائل إلى واجهة البرمجة بعلامة اختبار بحيث لا تُسلّم للهواتف ويمكن استرداد النقاط من قائمة الانتظار في kwtSMS.';
+$string['help_setup_testmode_note'] = 'يُوصى بتفعيل <strong>الإرسال التجريبي</strong> في الإعدادات أثناء الإعداد الأولي. الإرسال التجريبي يرسل الرسائل إلى واجهة البرمجة بعلامة اختبار بحيث لا تُسلّم للهواتف ويمكن استرداد النقاط من طابور الإرسال في kwtSMS.';
 $string['help_support'] = 'الدعم';
 $string['help_support_plugin'] = '<strong>مشاكل الإضافة:</strong> <a href="https://github.com/kwtsms/moodle-local_kwtsms/issues" target="_blank">GitHub Issues</a> (بلاغات الأخطاء، طلبات الميزات، تهيئة الإضافة)';
 $string['help_support_provider'] = '<strong>دعم حساب kwtSMS:</strong> <a href="https://www.kwtsms.com/support.html" target="_blank">kwtsms.com/support</a> (الفوترة، أسماء المرسل، التغطية، مشاكل API)';
@@ -108,14 +108,14 @@ $string['help_troubleshooting'] = 'استكشاف الأخطاء وإصلاحه�
 $string['help_troubleshooting_balance_heading'] = 'مشاكل الرصيد';
 $string['help_troubleshooting_balance_item1'] = 'إذا فشلت الرسائل بسبب خطأ في الرصيد، تحقق من رصيدك في تبويب البوابة أو حسابك على kwtSMS.';
 $string['help_troubleshooting_balance_item2'] = 'حدّد عتبة رصيد منخفض في الإعدادات لتلقي تنبيهات المشرفين قبل نفاد النقاط.';
-$string['help_troubleshooting_balance_item3'] = 'يمكن استرداد النقاط المستخدمة في وضع الاختبار من قائمة الانتظار في kwtSMS.';
+$string['help_troubleshooting_balance_item3'] = 'يمكن استرداد النقاط المستخدمة في الإرسال التجريبي من طابور الإرسال في kwtSMS.';
 $string['help_troubleshooting_country_heading'] = 'الدولة غير مغطاة';
 $string['help_troubleshooting_country_item1'] = 'إذا كان رقم هاتف المستخدم ينتمي إلى دولة غير موجودة في قائمة تغطيتك في kwtSMS، ستُخطى الرسالة.';
 $string['help_troubleshooting_country_item2'] = 'تحقق من التغطية النشطة في تبويب البوابة. تواصل مع دعم kwtSMS لتفعيل دول إضافية.';
 $string['help_troubleshooting_nosms_heading'] = 'عدم وصول الرسالة';
 $string['help_troubleshooting_nosms_item1'] = '<strong>راجع تبويب السجلات:</strong> ابحث عن حالة الرسالة. إذا كانت "فشلت" أو "تم تخطيها"، سيشرح عمود السبب السبب.';
-$string['help_troubleshooting_nosms_item2'] = '<strong>وضع الاختبار مفعّل:</strong> عند تفعيل وضع الاختبار، تُرسل الرسائل إلى واجهة البرمجة ولكن لا تُسلّم للهواتف. عطّل وضع الاختبار في الإعدادات للاستخدام الإنتاجي.';
-$string['help_troubleshooting_nosms_item3'] = '<strong>راجع قائمة الانتظار في kwtSMS:</strong> سجّل الدخول إلى حسابك في kwtSMS وتحقق من أرشيف/قائمة الرسائل لحالة التسليم.';
+$string['help_troubleshooting_nosms_item2'] = '<strong>الإرسال التجريبي مفعّل:</strong> عند تفعيل الإرسال التجريبي، تُرسل الرسائل إلى واجهة البرمجة ولكن لا تُسلّم للهواتف. عطّل الإرسال التجريبي في الإعدادات للاستخدام الإنتاجي.';
+$string['help_troubleshooting_nosms_item3'] = '<strong>راجع طابور الإرسال في kwtSMS:</strong> سجّل الدخول إلى حسابك في kwtSMS وتحقق من أرشيف الرسائل وطابور الإرسال لحالة التسليم.';
 $string['help_troubleshooting_nosms_item4'] = '<strong>البوابة معطلة:</strong> تأكد من تفعيل البوابة في تبويب الإعدادات.';
 $string['help_troubleshooting_senderid_heading'] = 'اسم مرسل خاطئ';
 $string['help_troubleshooting_senderid_item1'] = 'اسم المرسل المعروض على هاتف المستلم يُتحكم فيه من خلال اسم المرسل المختار في تبويب البوابة.';
@@ -218,7 +218,7 @@ $string['template_reset_failed'] = 'فشلت إعادة تعيين القالب.
 $string['template_reset_success'] = 'تمت إعادة تعيين القالب للافتراضي.';
 $string['template_save_failed'] = 'فشل حفظ القالب. يرجى المحاولة مرة أخرى.';
 $string['template_saved'] = 'تم حفظ القالب بنجاح.';
-$string['test_mode'] = 'وضع الاختبار';
-$string['test_mode_desc'] = 'عند التفعيل، تُرسل الرسائل إلى واجهة البرمجة مع test=1. لا تُسلّم الرسائل للهواتف. يمكن استرداد النقاط من قائمة الانتظار في kwtSMS.';
-$string['test_mode_off'] = 'وضع الاختبار معطّل';
-$string['test_mode_on'] = 'وضع الاختبار مفعّل';
+$string['test_mode'] = 'الإرسال التجريبي';
+$string['test_mode_desc'] = 'عند التفعيل، تُرسل الرسائل إلى واجهة البرمجة مع test=1. لا تُسلّم الرسائل للهواتف. يمكن استرداد النقاط من طابور الإرسال في kwtSMS.';
+$string['test_mode_off'] = 'الإرسال التجريبي معطّل';
+$string['test_mode_on'] = 'الإرسال التجريبي مفعّل';

@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Clear messages for error codes ERR034 (banned proxy or VPN), ERR035 (daily international SMS limit) and ERR036 (emoji not supported).
+- Arabic: test mode, Sender ID and queue use the same words as the kwtSMS account.
 
 ## [1.0.4] - 2026-12-20
 
