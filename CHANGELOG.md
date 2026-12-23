@@ -11,7 +11,7 @@ Please update: with grade SMS switched on, earlier versions could send a grade t
 - Arabic: test mode, Sender ID and queue use the same words as the kwtSMS account.
 
 ### Fixed
-- Hidden grades are not sent by SMS. A grade that is shown later does not send an SMS.
+- Hidden grades, and grades in a hidden course, are not sent by SMS. A grade that is shown later does not send an SMS.
 - Names in SMS are sent without links and are cut to 30 characters.
 - The low balance SMS is sent once, until the balance is back above the limit.
 - Bug fixes.
