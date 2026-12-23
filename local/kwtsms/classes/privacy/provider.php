@@ -59,6 +59,10 @@ class provider implements
                 'userid'          => 'privacy:metadata:local_kwtsms_log:userid',
                 'recipient_phone' => 'privacy:metadata:local_kwtsms_log:recipient_phone',
                 'message'         => 'privacy:metadata:local_kwtsms_log:message',
+                'event_type'      => 'privacy:metadata:local_kwtsms_log:event_type',
+                'sender_id'       => 'privacy:metadata:local_kwtsms_log:sender_id',
+                'status'          => 'privacy:metadata:local_kwtsms_log:status',
+                'api_response'    => 'privacy:metadata:local_kwtsms_log:api_response',
                 'timecreated'     => 'privacy:metadata:local_kwtsms_log:timecreated',
             ],
             'privacy:metadata:local_kwtsms_log'

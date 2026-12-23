@@ -40,7 +40,7 @@ For more integrations, visit the [kwtSMS Integrations page](https://www.kwtsms.c
 
 - **Moodle:** 4.3 or later (tested on 4.3, 4.4, 4.5, 5.0, 5.1, 5.2, 5.3)
 - **PHP:** 8.1 or later (tested on 8.1, 8.2, 8.3)
-- **Database:** PostgreSQL or MariaDB/MySQL (both verified in CI)
+- **Database:** PostgreSQL, MariaDB or MySQL (PostgreSQL and MariaDB are tested on every push)
 - A kwtSMS account (sign up at https://www.kwtsms.com)
 
 ### Tested compatibility matrix

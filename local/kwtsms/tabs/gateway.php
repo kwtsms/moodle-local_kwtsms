@@ -31,7 +31,7 @@ use local_kwtsms\api_client;
 
 global $OUTPUT, $PAGE;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && confirm_sesskey()) {
+if (data_submitted() && confirm_sesskey()) {
     $action = optional_param('gateway_action', '', PARAM_ALPHA);
     if ($action === 'savesenderid') {
         $senderid = required_param('sender_id', PARAM_TEXT);

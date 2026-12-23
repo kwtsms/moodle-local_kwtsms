@@ -31,6 +31,18 @@ namespace local_kwtsms;
  */
 class observer {
     /**
+     * User columns the notifications need: every name field fullname() reads, plus phones and language.
+     *
+     * @return string Comma separated column list.
+     */
+    private static function user_fields(): string {
+        return implode(',', array_merge(
+            ['id', 'phone1', 'phone2', 'lang'],
+            \core_user\fields::get_name_fields()
+        ));
+    }
+
+    /**
      * Handle user enrolment created event.
      *
      * @param \core\event\user_enrolment_created $event
@@ -39,7 +51,7 @@ class observer {
     public static function user_enrolment_created(\core\event\user_enrolment_created $event): void {
         global $DB;
 
-        $user = $DB->get_record('user', ['id' => $event->relateduserid], 'id, firstname, lastname, phone1, phone2, lang');
+        $user = $DB->get_record('user', ['id' => $event->relateduserid], self::user_fields());
         if (!$user) {
             return;
         }
@@ -66,7 +78,7 @@ class observer {
     public static function user_enrolment_deleted(\core\event\user_enrolment_deleted $event): void {
         global $DB;
 
-        $user = $DB->get_record('user', ['id' => $event->relateduserid], 'id, firstname, lastname, phone1, phone2, lang');
+        $user = $DB->get_record('user', ['id' => $event->relateduserid], self::user_fields());
         if (!$user) {
             return;
         }
@@ -93,17 +105,21 @@ class observer {
     public static function user_graded(\core\event\user_graded $event): void {
         global $DB;
 
-        $user = $DB->get_record('user', ['id' => $event->relateduserid], 'id, firstname, lastname, phone1, phone2, lang');
+        $user = $DB->get_record('user', ['id' => $event->relateduserid], self::user_fields());
         if (!$user) {
             return;
         }
 
-        $course = $DB->get_record('course', ['id' => $event->courseid], 'id, fullname, shortname');
+        $course = $DB->get_record('course', ['id' => $event->courseid], 'id, fullname, shortname, showgrades');
         if (!$course) {
             return;
         }
 
         $grade = $event->get_grade();
+        // A grade the student cannot see in Moodle must not arrive by SMS.
+        if (empty($course->showgrades) || ($grade && $grade->is_hidden())) {
+            return;
+        }
         $gradeitemname = '';
         if ($grade && !empty($grade->itemid)) {
             $gradeitem = $DB->get_record('grade_items', ['id' => $grade->itemid], 'itemname');
@@ -133,7 +149,7 @@ class observer {
     public static function course_completed(\core\event\course_completed $event): void {
         global $DB;
 
-        $user = $DB->get_record('user', ['id' => $event->relateduserid], 'id, firstname, lastname, phone1, phone2, lang');
+        $user = $DB->get_record('user', ['id' => $event->relateduserid], self::user_fields());
         if (!$user) {
             return;
         }
@@ -160,7 +176,7 @@ class observer {
     public static function attempt_submitted(\mod_quiz\event\attempt_submitted $event): void {
         global $DB;
 
-        $user = $DB->get_record('user', ['id' => $event->userid], 'id, firstname, lastname, phone1, phone2, lang');
+        $user = $DB->get_record('user', ['id' => $event->userid], self::user_fields());
         if (!$user) {
             return;
         }
@@ -187,7 +203,7 @@ class observer {
     public static function assessable_uploaded(\assignsubmission_file\event\assessable_uploaded $event): void {
         global $DB;
 
-        $user = $DB->get_record('user', ['id' => $event->userid], 'id, firstname, lastname, phone1, phone2, lang');
+        $user = $DB->get_record('user', ['id' => $event->userid], self::user_fields());
         if (!$user) {
             return;
         }
@@ -214,7 +230,7 @@ class observer {
     public static function user_created(\core\event\user_created $event): void {
         global $DB;
 
-        $user = $DB->get_record('user', ['id' => $event->objectid], 'id, firstname, lastname, phone1, phone2, lang');
+        $user = $DB->get_record('user', ['id' => $event->objectid], self::user_fields());
         if (!$user) {
             return;
         }

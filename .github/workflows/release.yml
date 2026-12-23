@@ -36,6 +36,7 @@ jobs:
           cd local && zip -qr "$GITHUB_WORKSPACE/local_kwtsms-pr.zip" kwtsms
           cd "$GITHUB_WORKSPACE" && unzip -l local_kwtsms-pr.zip | tail -1
           unzip -Z1 local_kwtsms-pr.zip | grep -E '^kwtsms/version\.php$'
+          unzip -Z1 local_kwtsms-pr.zip | grep -E '^kwtsms/LICENSE$'
 
   release:
     if: startsWith(github.ref, 'refs/tags/')
@@ -54,6 +55,7 @@ jobs:
           cd local && zip -qr "$GITHUB_WORKSPACE/$NAME" kwtsms
           cd "$GITHUB_WORKSPACE" && unzip -l "$NAME" | tail -1
           unzip -Z1 "$NAME" | grep -E '^kwtsms/version\.php$'
+          unzip -Z1 "$NAME" | grep -E '^kwtsms/LICENSE$'
           echo "NAME=$NAME" >> "$GITHUB_ENV"
 
       - name: Attach to the GitHub release

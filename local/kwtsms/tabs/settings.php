@@ -29,7 +29,7 @@ defined('MOODLE_INTERNAL') || die();
 
 global $OUTPUT;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && confirm_sesskey()) {
+if (data_submitted() && confirm_sesskey()) {
     set_config('gateway_enabled', optional_param('gateway_enabled', 0, PARAM_INT), 'local_kwtsms');
     set_config('test_mode', optional_param('test_mode', 0, PARAM_INT), 'local_kwtsms');
     set_config('debug_logging', optional_param('debug_logging', 0, PARAM_INT), 'local_kwtsms');

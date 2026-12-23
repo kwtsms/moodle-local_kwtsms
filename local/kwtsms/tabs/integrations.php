@@ -46,7 +46,7 @@ $adminevents = [
 
 $allevents = array_merge($studentevents, $adminevents);
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && confirm_sesskey()) {
+if (data_submitted() && confirm_sesskey()) {
     foreach ($allevents as $event) {
         set_config('event_' . $event, optional_param('event_' . $event, 0, PARAM_INT), 'local_kwtsms');
     }
