@@ -227,7 +227,7 @@ class api_client {
 
         // Fetch and cache balance (also verifies credentials).
         $balance = self::fetch_and_cache_balance($client);
-        if ($balance === 0 && self::get_cache('balance') === null) {
+        if ($balance === null) {
             return [
                 'success' => false,
                 'balance' => null,
@@ -403,9 +403,9 @@ class api_client {
      * Fetch balance from the API and cache the response.
      *
      * @param \KwtSMS\KwtSMS $client The API client instance.
-     * @return float The available balance.
+     * @return float|null The available balance, or null when the check failed.
      */
-    private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): float {
+    private static function fetch_and_cache_balance(\KwtSMS\KwtSMS $client): ?float {
         // Float: the API may return decimal credits; (int) cut 0.5 to 0.
         [$ok, $balance, $error] = $client->verify();
         if ($ok) {
@@ -418,7 +418,8 @@ class api_client {
             return (float) $balance;
         }
 
-        return 0;
+        // Not 0: that would read as an empty account.
+        return null;
     }
 
     /**

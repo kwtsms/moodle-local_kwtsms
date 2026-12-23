@@ -51,6 +51,7 @@ class phone_utils {
      * 3. Strip leading "00" international prefix.
      * 4. If a country code is provided and the number starts with "0", strip the
      *    leading zero and prepend the country code.
+     * 5. Otherwise, a number of 7 to 9 digits is local and gets the country code.
      *
      * @param string $phone The raw phone number input.
      * @param string $countrycode Optional country code to prepend for local numbers.
@@ -71,6 +72,9 @@ class phone_utils {
         // Step 4: if country code given and number starts with "0", replace leading 0 with country code.
         if ($countrycode !== '' && isset($phone[0]) && $phone[0] === '0') {
             $phone = $countrycode . substr($phone, 1);
+        } else if ($countrycode !== '' && strlen($phone) >= 7 && strlen($phone) <= 9) {
+            // Local numbers can start like a country code; under 7 digits is not a phone number.
+            $phone = $countrycode . $phone;
         }
 
         return $phone;

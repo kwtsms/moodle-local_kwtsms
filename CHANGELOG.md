@@ -7,6 +7,10 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Clear messages for error codes ERR034 (banned proxy or VPN), ERR035 (daily international SMS limit) and ERR036 (emoji not supported).
 - Arabic: test mode, Sender ID and queue use the same words as the kwtSMS account.
+### Fixed
+- Names in SMS are sent without links and are cut to 30 characters.
+- The low balance SMS is sent once, until the balance is back above the limit.
+- Bug fixes.
 
 ## [1.0.4] - 2026-12-20
 

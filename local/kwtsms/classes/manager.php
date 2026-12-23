@@ -86,9 +86,9 @@ class manager {
         // 4. Build common placeholders.
         $site = get_site();
         $commonplaceholders = [
-            'firstname' => $user->firstname ?? '',
-            'lastname'  => $user->lastname ?? '',
-            'fullname'  => fullname($user),
+            'firstname' => message_utils::clean_name($user->firstname ?? ''),
+            'lastname'  => message_utils::clean_name($user->lastname ?? ''),
+            'fullname'  => message_utils::clean_name(fullname($user)),
             'sitename'  => format_string($site->fullname),
             'date'      => userdate(time(), get_string('strftimedate', 'langconfig')),
             'time'      => userdate(time(), get_string('strftimetime', 'langconfig')),
@@ -148,7 +148,7 @@ class manager {
 
         // Step 3. Normalize phones and validate each.
         $countrycode = get_config('local_kwtsms', 'default_country_code');
-        $countrycode = !empty($countrycode) ? (string) $countrycode : '';
+        $countrycode = !empty($countrycode) ? (string) $countrycode : '965';
 
         $normalized = [];
         foreach ($phones as $phone) {
