@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- Names in SMS are sent without links and are cut to 30 characters.
+
 ## [1.0.4] - 2026-12-20
 
 ### Changed

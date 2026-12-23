@@ -31,6 +31,18 @@ namespace local_kwtsms;
  */
 class message_utils {
     /**
+     * Keep links and markup out of a user's name, which goes into an SMS under the site's Sender ID.
+     *
+     * @param string $name The name as the user typed it.
+     * @return string The name on one line, at most 30 characters.
+     */
+    public static function clean_name(string $name): string {
+        $name = preg_replace('~[<>/\\\\:.\x00-\x1f\x7f]+~u', ' ', $name) ?? '';
+        $name = trim(preg_replace('~[\s\p{Z}]+~u', ' ', $name) ?? '');
+        return trim(\core_text::substr($name, 0, 30));
+    }
+
+    /**
      * Arabic-Indic and Extended Arabic-Indic digit mapping to Latin digits.
      */
     private const ARABIC_DIGITS = [

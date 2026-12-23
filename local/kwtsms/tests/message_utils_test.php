@@ -132,4 +132,31 @@ final class message_utils_test extends \advanced_testcase {
         // Numbers only.
         $this->assertFalse(message_utils::is_arabic('12345'));
     }
+
+    /**
+     * Test that links, markup and line breaks are removed from names.
+     */
+    public function test_clean_name_removes_links(): void {
+        $this->assertEquals('Win a prize evil com x', message_utils::clean_name('Win a prize evil.com/x'));
+        $this->assertEquals('Ali Pay now b', message_utils::clean_name("Ali\r\nPay\tnow <b>"));
+    }
+
+    /**
+     * Test that a long Arabic name is cut on a character.
+     */
+    public function test_clean_name_cuts_on_a_character(): void {
+        $alef = "\xD8\xA7";
+        $this->assertEquals(str_repeat($alef, 30), message_utils::clean_name(str_repeat($alef, 40)));
+    }
+
+    /**
+     * Test that normal names stay as typed.
+     */
+    public function test_clean_name_keeps_normal_names(): void {
+        $arabic = "\xD9\x85\xD8\xAD\xD9\x85\xD8\xAF";
+        foreach ([$arabic, "O'Brien", 'Al-Sabah', 'Abdul Rahman Al Mutairi'] as $name) {
+            $this->assertEquals($name, message_utils::clean_name($name));
+        }
+        $this->assertEquals('Dr Ali', message_utils::clean_name('Dr. Ali'));
+    }
 }
