@@ -111,6 +111,13 @@
     margin-top: 0.5rem;
 }
 
+/* Arrow of the select boxes; Moodle mirrors this rule for right-to-left languages. */
+.path-local-kwtsms select.custom-select {
+    background-position: right 0.75rem center;
+    padding-left: 0.75rem;
+    padding-right: 2rem;
+}
+
 /* RTL adjustments */
 [dir="rtl"] .kwtsms-template-edit textarea {
     direction: rtl;
