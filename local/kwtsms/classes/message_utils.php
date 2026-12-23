@@ -31,13 +31,33 @@ namespace local_kwtsms;
  */
 class message_utils {
     /**
+     * Undo what the gateway would undo later: entities and invisible characters that hide a link.
+     *
+     * @param string $value The text as the user typed it.
+     * @return string The text as the phone would show it.
+     */
+    private static function undisguise(string $value): string {
+        $value = preg_match('/^.{0,500}/us', $value, $match) ? $match[0] : '';
+        do {
+            $before = $value;
+            // The message cleaner runs after the names are filled in: what it removes must not hide a link either.
+            $value = self::clean((string) preg_replace('/[<>]+/', ' ', $value));
+            $value = (string) preg_replace('/[\p{Cf}\p{So}\x{80}-\x{9F}\x{FE00}-\x{FE0F}\x{20E3}\x{2600}-\x{27BF}\x{1F000}-\x{1FAFF}]+/u', '', $value);
+            $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        } while ($value !== $before);
+        $value = (string) preg_replace('/[\x{3002}\x{FF0E}\x{FF61}\x{2024}]/u', '.', $value);
+
+        return (string) preg_replace('/&(?=#|amp;|$)/i', ' ', $value);
+    }
+
+    /**
      * Keep links and markup out of a user's name, which goes into an SMS under the site's Sender ID.
      *
      * @param string $name The name as the user typed it.
      * @return string The name on one line, at most 30 characters.
      */
     public static function clean_name(string $name): string {
-        $name = preg_replace('~[<>/\\\\:.\x00-\x1f\x7f]+~u', ' ', $name) ?? '';
+        $name = preg_replace('~[<>/\\\\:.;#\x00-\x1f\x7f]+~u', ' ', self::undisguise($name)) ?? '';
         $name = trim(preg_replace('~[\s\p{Z}]+~u', ' ', $name) ?? '');
         return trim(\core_text::substr($name, 0, 30));
     }
