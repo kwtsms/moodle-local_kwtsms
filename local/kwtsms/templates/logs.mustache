@@ -52,7 +52,7 @@
 
 <form method="get" action="{{filterurl}}" class="mb-3">
     <input type="hidden" name="tab" value="logs">
-    <div class="form-row align-items-end">
+    <div class="row align-items-end">
         <div class="form-group col-md-2 mb-2">
             <label for="filter_status">{{#str}}log_filter_status, local_kwtsms{{/str}}</label>
             <select name="filter_status" id="filter_status" class="form-control custom-select">
@@ -140,10 +140,10 @@
                         <td colspan="9">
                             <div class="p-3 bg-light border rounded">
                                 <h6>{{#str}}log_message, local_kwtsms{{/str}}</h6>
-                                <pre class="mb-3">{{message}}</pre>
+                                <pre class="mb-3" dir="auto">{{message}}</pre>
                                 {{#hasapiresponse}}
                                     <h6>{{#str}}log_api_response, local_kwtsms{{/str}}</h6>
-                                    <pre class="mb-3">{{apiresponse}}</pre>
+                                    <pre class="mb-3" dir="ltr">{{apiresponse}}</pre>
                                 {{/hasapiresponse}}
                                 {{#haserrorcode}}
                                     <h6>{{#str}}log_error_code, local_kwtsms{{/str}}</h6>

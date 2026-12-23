@@ -59,7 +59,7 @@
                         <small class="text-muted">{{eventtype}}</small>
                     </td>
                     <td><span class="badge badge-secondary">{{recipientlabel}}</span></td>
-                    <td class="kwtsms-msg-en-display">{{messageenshort}}</td>
+                    <td class="kwtsms-msg-en-display" dir="ltr">{{messageenshort}}</td>
                     <td class="kwtsms-msg-ar-display" dir="rtl">{{messagearshort}}</td>
                     <td>
                         {{#placeholders}}
@@ -88,7 +88,7 @@
                                 <label for="kwtsms-en-{{id}}">
                                     <strong>{{#str}}template_message_en, local_kwtsms{{/str}}</strong>
                                 </label>
-                                <textarea id="kwtsms-en-{{id}}" class="form-control kwtsms-textarea-en" rows="3">{{messageen}}</textarea>
+                                <textarea id="kwtsms-en-{{id}}" class="form-control kwtsms-textarea-en" dir="ltr" rows="3">{{messageen}}</textarea>
                                 <small class="form-text text-muted kwtsms-char-count-en"></small>
                             </div>
                             <div class="form-group mb-3">

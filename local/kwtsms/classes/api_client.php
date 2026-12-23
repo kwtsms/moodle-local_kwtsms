@@ -151,7 +151,9 @@ class api_client {
             return [
                 'success' => false,
                 'balance' => null,
-                'error' => $error,
+                // The library's text names environment variables, which mean nothing here.
+                'error' => strpos((string) $error, 'KWTSMS_USERNAME') !== false
+                    ? get_string('login_failed', 'local_kwtsms') : $error,
             ];
         }
 

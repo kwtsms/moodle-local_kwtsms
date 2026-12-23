@@ -34,22 +34,6 @@
     color: var(--bs-danger-text-emphasis);
 }
 
-/* Template edit area */
-.kwtsms-template-edit textarea {
-    min-height: 80px;
-    font-size: 0.9rem;
-}
-
-.kwtsms-template-edit .kwtsms-char-count {
-    font-size: 0.8rem;
-    color: var(--bs-secondary-color, #666);
-}
-
-/* Logs table */
-.kwtsms-logs-table .badge {
-    font-size: 0.75rem;
-}
-
 /* Status badges */
 /* saturated fills with their own text colour read in both modes; kept literal on purpose. */
 .kwtsms-badge-sent {
@@ -118,23 +102,9 @@
     padding-right: 2rem;
 }
 
-/* RTL adjustments */
-[dir="rtl"] .kwtsms-template-edit textarea {
-    direction: rtl;
-    text-align: right;
-}
-
-[dir="rtl"] .kwtsms-logs-table {
-    direction: rtl;
-}
-
-[dir="rtl"] .form-group .col-form-label {
-    text-align: right;
-}
-
 /* Branding accent on active tab */
 /* brand orange accent, same in both modes. */
-.nav-tabs .nav-link.active {
+.path-local-kwtsms .nav-tabs .nav-link.active {
     border-bottom-color: #ffa200;
 }
 

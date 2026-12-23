@@ -90,17 +90,22 @@ fputcsv($out, [
 $yes = get_string('yes');
 $no = get_string('no');
 
+// A text that starts like a formula must stay text in a spreadsheet.
+$text = function (?string $value): string {
+    return preg_match('/^[\s]*[=+\-@]/', (string) $value) ? "'" . $value : (string) $value;
+};
+
 $rs = $DB->get_recordset_select('local_kwtsms_log', $where, $params, 'timecreated DESC');
 foreach ($rs as $record) {
     fputcsv($out, [
         userdate($record->timecreated),
-        $record->recipient_phone,
+        $text($record->recipient_phone),
         $record->event_type,
         $record->status,
         $record->skip_reason ?? '',
         $record->credits_used,
         $record->test_mode ? $yes : $no,
-        $record->message,
+        $text($record->message),
         $record->error_code ?? '',
     ]);
 }
