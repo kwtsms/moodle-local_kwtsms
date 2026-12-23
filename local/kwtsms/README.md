@@ -31,21 +31,21 @@ For more integrations, visit the [kwtSMS Integrations page](https://www.kwtsms.c
 - **7-tab admin interface:** Dashboard, Settings, Gateway, Templates, Integrations, Logs, Help
 - **Multilingual templates:** English + Arabic with placeholder support ({firstname}, {coursename}, {grade}, etc.)
 - **Gateway management:** Login/logout, balance monitoring, sender ID selection, country code configuration
-- **SMS logging:** Full log with status tracking, phone masking, filtering, pagination, and CSV export
+- **SMS logging:** Full log with status tracking, filtering, pagination, and CSV export
 - **Daily sync:** Automatic refresh of balance, sender IDs, and coverage data
 - **RTL support:** Right-to-left layout support for Arabic interfaces
 - **Test mode:** Send to API without delivery for development and testing
 
 ## Requirements
 
-- **Moodle:** 4.3 or later (tested on 4.3, 4.4, 4.5, 5.0, 5.1, 5.2)
+- **Moodle:** 4.3 or later (tested on 4.3, 4.4, 4.5, 5.0, 5.1, 5.2, 5.3)
 - **PHP:** 8.1 or later (tested on 8.1, 8.2, 8.3)
 - **Database:** PostgreSQL or MariaDB/MySQL (both verified in CI)
 - A kwtSMS account (sign up at https://www.kwtsms.com)
 
 ### Tested compatibility matrix
 
-Every push runs the Moodle Plugin CI across the full matrix below. All jobs green as of v1.0.2.
+Every push runs the Moodle Plugin CI across the full matrix below. All jobs were green for the latest release.
 
 | Moodle | PHP | Database |
 |--------|-----|----------|
@@ -56,6 +56,7 @@ Every push runs the Moodle Plugin CI across the full matrix below. All jobs gree
 | 5.0    | 8.2 | PostgreSQL |
 | 5.1    | 8.3 | MariaDB |
 | 5.2    | 8.3 | PostgreSQL |
+| 5.3    | 8.3 | PostgreSQL |
 
 ## Installation
 

@@ -29,7 +29,7 @@ free API testing and credits that do not expire.
 **Admin**
 - One admin page with seven tabs: Dashboard, Settings, Gateway, Templates, Integrations, Logs and Help.
 - Balance, Sender IDs and coverage synced daily, with a low balance alert.
-- Message log with phone masking, filters and CSV export.
+- Message log with filters and CSV export. The dashboard shows only the last 4 digits of each phone number.
 - Test mode: messages are queued on kwtSMS and not delivered.
 - Right-to-left layout for Arabic.
 
@@ -40,7 +40,7 @@ free API testing and credits that do not expire.
 
 ### Tested versions
 
-Every push runs the Moodle Plugin CI across the full matrix below. All jobs green as of v1.0.2.
+Every push runs the Moodle Plugin CI across the full matrix below. All jobs were green for the latest release.
 
 | Moodle | PHP | Database |
 |--------|-----|----------|
@@ -51,6 +51,7 @@ Every push runs the Moodle Plugin CI across the full matrix below. All jobs gree
 | 5.0    | 8.2 | PostgreSQL |
 | 5.1    | 8.3 | MariaDB |
 | 5.2    | 8.3 | PostgreSQL |
+| 5.3    | 8.3 | PostgreSQL |
 
 ## Installation
 
