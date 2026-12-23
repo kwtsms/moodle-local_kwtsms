@@ -145,7 +145,15 @@ final class message_utils_test extends \advanced_testcase {
      * Test that entities and invisible characters cannot hide a link.
      */
     public function test_clean_name_finds_hidden_links(): void {
-        foreach (['evil&#46;com', 'evil&amp;#46;com', 'evil&amp;amp;amp;amp;amp;amp;#8203;.com', 'evil&period;com', "evil\u{200B}.com", "evil\u{3002}com"] as $name) {
+        $names = [
+            'evil&#46;com',
+            'evil&amp;#46;com',
+            'evil&amp;amp;amp;amp;amp;amp;#8203;.com',
+            'evil&period;com',
+            "evil\u{200B}.com",
+            "evil\u{3002}com",
+        ];
+        foreach ($names as $name) {
             $this->assertEquals('evil com', message_utils::clean_name($name));
         }
         $this->assertEquals('evil x com', message_utils::clean_name('evil.{x}com'));

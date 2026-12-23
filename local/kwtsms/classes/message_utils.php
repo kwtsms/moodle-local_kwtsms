@@ -42,7 +42,8 @@ class message_utils {
             $before = $value;
             // The message cleaner and the template run after this: what they remove must not hide a link either.
             $value = self::clean((string) preg_replace('/[<>{}]+/', ' ', $value));
-            $value = (string) preg_replace('/[\p{Cf}\p{So}\x{80}-\x{9F}\x{FE00}-\x{FE0F}\x{20E3}\x{2600}-\x{27BF}\x{1F000}-\x{1FAFF}]+/u', '', $value);
+            $invisible = '\p{Cf}\p{So}\x{80}-\x{9F}\x{FE00}-\x{FE0F}\x{20E3}\x{2600}-\x{27BF}\x{1F000}-\x{1FAFF}';
+            $value = (string) preg_replace('/[' . $invisible . ']+/u', '', $value);
             $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         } while ($value !== $before);
         $value = (string) preg_replace('/[\x{3002}\x{FF0E}\x{FF61}\x{2024}]/u', '.', $value);
