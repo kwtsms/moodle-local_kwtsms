@@ -148,7 +148,7 @@ class manager {
 
         // Step 3. Normalize phones and validate each.
         $countrycode = get_config('local_kwtsms', 'default_country_code');
-        $countrycode = !empty($countrycode) ? (string) $countrycode : '';
+        $countrycode = !empty($countrycode) ? (string) $countrycode : '965';
 
         $normalized = [];
         foreach ($phones as $phone) {

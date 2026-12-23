@@ -75,6 +75,23 @@ final class phone_utils_test extends \advanced_testcase {
     }
 
     /**
+     * Test that local numbers get the country code, even when they start like one.
+     */
+    public function test_normalize_local_that_looks_like_a_country_code(): void {
+        foreach (['96512345', '96501234', '50001234', '98000000', '90012345', '66000000'] as $local) {
+            $this->assertEquals('965' . $local, phone_utils::normalize($local, '965'));
+        }
+        $this->assertEquals('96598000000', phone_utils::normalize('٩٨٠٠٠٠٠٠', '965'));
+        $this->assertEquals('96550000000', phone_utils::normalize('+965 50000000', '965'));
+        $this->assertEquals('96550000000', phone_utils::normalize('0096550000000', '965'));
+        $this->assertEquals('96550000000', phone_utils::normalize('96550000000', '965'));
+        $this->assertEquals('966551234567', phone_utils::normalize('0551234567', '966'));
+        $this->assertEquals('447700900123', phone_utils::normalize('+44 7700900123', '965'));
+        $this->assertEquals('', phone_utils::normalize('', '965'));
+        $this->assertEquals('12345', phone_utils::normalize('12345', '965'));
+    }
+
+    /**
      * Test that Arabic-Indic and Extended Arabic-Indic digits are converted to Latin.
      */
     public function test_normalize_arabic_digits(): void {
