@@ -2,13 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.0.5] - 2026-12-24
+
+Please update: with grade SMS switched on, earlier versions could send a grade that was hidden in the gradebook.
 
 ### Changed
 - Clear messages for error codes ERR034 (banned proxy or VPN), ERR035 (daily international SMS limit) and ERR036 (emoji not supported).
 - Arabic: test mode, Sender ID and queue use the same words as the kwtSMS account.
 
 ### Fixed
+- Hidden grades are not sent by SMS. A grade that is shown later does not send an SMS.
 - Names in SMS are sent without links and are cut to 30 characters.
 - The low balance SMS is sent once, until the balance is back above the limit.
 - Bug fixes.
