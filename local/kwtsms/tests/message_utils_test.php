@@ -148,6 +148,7 @@ final class message_utils_test extends \advanced_testcase {
         foreach (['evil&#46;com', 'evil&amp;#46;com', 'evil&amp;amp;amp;amp;amp;amp;#8203;.com', 'evil&period;com', "evil\u{200B}.com", "evil\u{3002}com"] as $name) {
             $this->assertEquals('evil com', message_utils::clean_name($name));
         }
+        $this->assertEquals('evil x com', message_utils::clean_name('evil.{x}com'));
         $this->assertEquals('H&M', message_utils::clean_name('H&M'));
     }
 
