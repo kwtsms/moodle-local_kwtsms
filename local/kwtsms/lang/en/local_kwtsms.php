@@ -36,7 +36,7 @@ $string['credits'] = 'credits';
 $string['debug_logging'] = 'Debug Logging';
 $string['debug_logging_desc'] = 'Log detailed debug information (normalization steps, placeholder replacement, API timing). Disable in production.';
 $string['default_country_code'] = 'Default Country Code';
-$string['default_country_code_desc'] = 'Country code added to local numbers (up to 9 digits, with or without a leading 0).';
+$string['default_country_code_desc'] = 'Country code added to local numbers (up to 9 digits, with or without a leading 0). Empty = 965 (Kuwait).';
 $string['default_language'] = 'Default SMS Language';
 $string['default_language_desc'] = 'Fallback language for SMS when the user has no language set in their profile.';
 $string['disabled'] = 'Disabled';

@@ -31,9 +31,10 @@ final class observer_test extends \advanced_testcase {
      * @param int $itemhidden Hidden value of the grade item.
      * @param int $gradehidden Hidden value of the single grade.
      * @param int $showgrades Course setting "Show gradebook to students".
+     * @param int $visible Course visibility.
      * @return int Number of log rows for the graded event.
      */
-    private function grade(int $itemhidden, int $gradehidden, int $showgrades): int {
+    private function grade(int $itemhidden, int $gradehidden, int $showgrades, int $visible = 1): int {
         global $CFG, $DB;
         require_once($CFG->libdir . '/gradelib.php');
         $this->resetAfterTest();
@@ -41,7 +42,7 @@ final class observer_test extends \advanced_testcase {
         set_config('gateway_enabled', 0, 'local_kwtsms');
 
         $gen = $this->getDataGenerator();
-        $course = $gen->create_course(['showgrades' => $showgrades]);
+        $course = $gen->create_course(['showgrades' => $showgrades, 'visible' => $visible]);
         $user = $gen->create_and_enrol($course, 'student', ['phone1' => '96550000000']);
         $item = new \grade_item($gen->create_grade_item(['courseid' => $course->id, 'itemname' => 'Quiz']), false);
         $item->set_hidden($itemhidden);
@@ -69,9 +70,10 @@ final class observer_test extends \advanced_testcase {
      * @param int $itemhidden Hidden value of the grade item.
      * @param int $gradehidden Hidden value of the single grade.
      * @param int $showgrades Course setting.
+     * @param int $visible Course visibility.
      */
-    public function test_hidden_grade_is_not_notified(int $itemhidden, int $gradehidden, int $showgrades): void {
-        $this->assertSame(0, $this->grade($itemhidden, $gradehidden, $showgrades));
+    public function test_hidden_grade_is_not_notified(int $itemhidden, int $gradehidden, int $showgrades, int $visible = 1): void {
+        $this->assertSame(0, $this->grade($itemhidden, $gradehidden, $showgrades, $visible));
     }
 
     /**
@@ -85,6 +87,7 @@ final class observer_test extends \advanced_testcase {
             'item hidden until later' => [time() + DAYSECS, 0, 1],
             'single grade hidden' => [0, 1, 1],
             'gradebook hidden in the course' => [0, 0, 0],
+            'course hidden' => [0, 0, 1, 0],
         ];
     }
 }

@@ -110,7 +110,7 @@ class observer {
             return;
         }
 
-        $course = $DB->get_record('course', ['id' => $event->courseid], 'id, fullname, shortname, showgrades');
+        $course = $DB->get_record('course', ['id' => $event->courseid], 'id, fullname, shortname, showgrades, visible');
         if (!$course) {
             return;
         }
@@ -118,6 +118,11 @@ class observer {
         $grade = $event->get_grade();
         // A grade the student cannot see in Moodle must not arrive by SMS.
         if (empty($course->showgrades) || ($grade && $grade->is_hidden())) {
+            return;
+        }
+        // The same for a grade in a hidden course.
+        $context = \context_course::instance($course->id);
+        if (empty($course->visible) && !has_capability('moodle/course:viewhiddencourses', $context, $user->id)) {
             return;
         }
         $gradeitemname = '';
