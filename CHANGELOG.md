@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- No deprecation notice on PHP 8.5 and later.
+
 ## [1.0.5] - 2026-12-24
 
 Please update: with grade SMS switched on, earlier versions could send a grade that was hidden in the gradebook.
