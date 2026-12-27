@@ -22,6 +22,7 @@
 
     Context variables required for this template:
     * isconfigured bool Whether the API credentials are saved.
+    * loginrefused bool Whether kwtSMS refused the saved login.
     * isenabled bool Whether the gateway is enabled globally.
     * testmode bool Whether test mode is active.
     * balance float Cached credit balance (may be decimal).
@@ -39,6 +40,7 @@
     Example context (json):
     {
         "isconfigured": true,
+        "loginrefused": false,
         "isenabled": true,
         "testmode": 0,
         "balance": 1000,
@@ -58,6 +60,9 @@
         }]
     }
 }}
+{{#loginrefused}}
+    <div class="alert alert-danger" role="alert">{{#str}}login_refused_notice, local_kwtsms{{/str}}</div>
+{{/loginrefused}}
 <div class="row mb-4">
     <div class="col-md-6 col-lg-3 mb-3">
         <div class="card h-100">
@@ -65,7 +70,12 @@
                 <h5 class="card-title">{{#str}}gateway_status, local_kwtsms{{/str}}</h5>
                 <p class="mb-1">
                     {{#isconfigured}}
-                        <span class="badge badge-success bg-success">{{#str}}connected, local_kwtsms{{/str}}</span>
+                        {{#loginrefused}}
+                            <span class="badge badge-danger bg-danger">{{#str}}login_refused, local_kwtsms{{/str}}</span>
+                        {{/loginrefused}}
+                        {{^loginrefused}}
+                            <span class="badge badge-success bg-success">{{#str}}connected, local_kwtsms{{/str}}</span>
+                        {{/loginrefused}}
                     {{/isconfigured}}
                     {{^isconfigured}}
                         <span class="badge badge-danger bg-danger">{{#str}}disconnected, local_kwtsms{{/str}}</span>

@@ -27,7 +27,7 @@ class ApiErrors
             'action' => 'Contact kwtSMS support to enable it.',
         ],
         'ERR005' => [
-            'description' => 'This account is blocked.',
+            'description' => 'kwtSMS did not accept the request.',
             'action' => 'Contact kwtSMS support.',
         ],
         'ERR006' => [
@@ -57,7 +57,7 @@ class ApiErrors
             'action' => 'Buy more credits at kwtsms.com.',
         ],
         'ERR012' => [
-            'description' => 'Message is too long (over 7 SMS pages).',
+            'description' => 'Message is too long (over 7 SMS parts).',
             'action' => 'Shorten your message.',
         ],
         'ERR013' => [
@@ -126,8 +126,8 @@ class ApiErrors
             'action' => 'Contact kwtSMS support.',
         ],
         'ERR034' => [
-            'description' => 'Your IP is a banned proxy or VPN.',
-            'action' => 'Send from a normal connection.',
+            'description' => 'kwtSMS did not accept the request.',
+            'action' => 'Contact kwtSMS support.',
         ],
         'ERR035' => [
             'description' => 'Daily international SMS limit reached.',

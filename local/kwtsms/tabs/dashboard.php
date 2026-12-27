@@ -107,6 +107,7 @@ foreach ($recentlogs as $log) {
 
 $templatecontext = [
     'isconfigured'  => $isconfigured,
+    'loginrefused'  => api_client::is_login_refused(),
     'isenabled'     => $isenabled,
     'testmode'      => $testmode,
     'balance'       => $balance,

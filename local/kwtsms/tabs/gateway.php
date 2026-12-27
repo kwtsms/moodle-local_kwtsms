@@ -48,6 +48,7 @@ $isconnected = api_client::is_configured();
 
 $templatecontext = [
     'isconnected' => $isconnected,
+    'loginrefused' => api_client::is_login_refused(),
     'formaction'  => $baseurl->out(false, ['tab' => 'gateway']),
     'sesskey'     => sesskey(),
 ];

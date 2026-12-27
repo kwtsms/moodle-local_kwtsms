@@ -126,7 +126,7 @@ kwtSMS account.
 ## Arabic
 
 The plugin interface and every template are available in Arabic, with a right-to-left layout. Arabic SMS are sent as
-Unicode: one SMS page holds 70 Arabic characters, against 160 English ones.
+Unicode: one SMS part holds 70 Arabic characters, against 160 English ones.
 
 ## FAQ
 
