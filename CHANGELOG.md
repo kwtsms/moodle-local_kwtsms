@@ -4,16 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Fixed
-- No deprecation notice on PHP 8.5 and later.
-
-## [Unreleased]
-
 ### Changed
 - A notice shows on the dashboard and the Gateway tab when kwtSMS refuses the saved API username or API password.
 - The template editor counts SMS parts.
 
 ### Fixed
+- No deprecation notice on PHP 8.5 and later.
 - Bug fixes.
 
 ## [1.0.5] - 2026-12-24
