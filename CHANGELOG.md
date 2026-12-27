@@ -9,7 +9,6 @@ All notable changes to this project will be documented in this file.
 - The template editor counts SMS parts.
 
 ### Fixed
-- No deprecation notice on PHP 8.5 and later.
 - Bug fixes.
 
 ## [1.0.5] - 2026-12-24
