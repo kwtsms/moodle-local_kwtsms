@@ -27,8 +27,9 @@ defined('MOODLE_INTERNAL') || die();
 // 1.0.3 (User-Agent, placeholder number, docs).
 // 1.0.4 (tested on Moodle 5.3, coding standard fixes, decimal credits upgrade step, light/dark styles.css).
 // 1.0.5 (grade notifications, names in SMS, phone numbers, message log).
-$plugin->version   = 2026122400;
+// 1.0.6 (notice when the saved API login is refused).
+$plugin->version   = 2026123000;
 $plugin->requires  = 2023100900;      // Moodle 4.3+.
 $plugin->component = 'local_kwtsms';
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '1.0.5';
+$plugin->release   = '1.0.6';
