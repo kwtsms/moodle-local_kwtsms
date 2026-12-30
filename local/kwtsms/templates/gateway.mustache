@@ -22,6 +22,7 @@
 
     Context variables required for this template:
     * isconnected bool
+    * loginrefused bool Whether kwtSMS refused the saved login.
     * username string
     * balance int
     * formaction string
@@ -35,6 +36,7 @@
     Example context (json):
     {
         "isconnected": true,
+        "loginrefused": false,
         "username": "user@example.com",
         "balance": 1000,
         "formaction": "/local/kwtsms/view.php?tab=gateway",
@@ -48,13 +50,22 @@
 }}
 <div id="kwtsms-gateway-feedback"></div>
 
+{{#loginrefused}}
+    <div class="alert alert-danger" role="alert">{{#str}}login_refused_notice, local_kwtsms{{/str}}</div>
+{{/loginrefused}}
+
 {{#isconnected}}
     <h3>{{#str}}gateway_settings, local_kwtsms{{/str}}</h3>
 
     <div class="form-group row mb-3">
         <div class="col-sm-3"><strong>{{#str}}gateway_status, local_kwtsms{{/str}}</strong></div>
         <div class="col-sm-9">
-            <span class="badge badge-success">{{#str}}connected, local_kwtsms{{/str}}</span>
+            {{#loginrefused}}
+                <span class="badge badge-danger bg-danger">{{#str}}login_refused, local_kwtsms{{/str}}</span>
+            {{/loginrefused}}
+            {{^loginrefused}}
+                <span class="badge badge-success bg-success">{{#str}}connected, local_kwtsms{{/str}}</span>
+            {{/loginrefused}}
             {{#str}}connected_as, local_kwtsms, {{username}}{{/str}}
         </div>
     </div>

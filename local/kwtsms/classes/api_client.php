@@ -67,7 +67,7 @@ class api_client {
         $senderid = get_config('local_kwtsms', 'sender_id');
         $testmode = get_config('local_kwtsms', 'test_mode');
 
-        self::$client = new \KwtSMS\KwtSMS(
+        self::$client = new client(
             (string) $username,
             (string) $password,
             $senderid ? (string) $senderid : 'KWT-SMS',
@@ -121,6 +121,32 @@ class api_client {
     }
 
     /**
+     * Note whether kwtSMS accepts the saved login.
+     *
+     * @param array $response An API answer to a request with the saved login.
+     * @return void
+     */
+    public static function note_login(array $response): void {
+        $noted = !empty(get_config('local_kwtsms', 'login_refused'));
+        if (($response['code'] ?? '') === 'ERR003') {
+            if (!$noted) {
+                set_config('login_refused', 1, 'local_kwtsms');
+            }
+        } else if ($noted && ($response['result'] ?? '') === 'OK') {
+            unset_config('login_refused', 'local_kwtsms');
+        }
+    }
+
+    /**
+     * Check whether kwtSMS refused the saved login at its last answer.
+     *
+     * @return bool
+     */
+    public static function is_login_refused(): bool {
+        return self::is_configured() && !empty(get_config('local_kwtsms', 'login_refused'));
+    }
+
+    /**
      * Check whether the SMS gateway is enabled.
      *
      * @return bool True if gateway_enabled config is truthy.
@@ -160,6 +186,7 @@ class api_client {
         // Credentials are valid. Save them.
         set_config('api_username', $username, 'local_kwtsms');
         set_config('api_password', $password, 'local_kwtsms');
+        unset_config('login_refused', 'local_kwtsms');
 
         // Reset cached client so it picks up new credentials.
         self::reset_client();
@@ -200,6 +227,7 @@ class api_client {
         // Clear credentials and related config.
         set_config('api_username', '', 'local_kwtsms');
         set_config('api_password', '', 'local_kwtsms');
+        unset_config('login_refused', 'local_kwtsms');
         set_config('sender_id', '', 'local_kwtsms');
         set_config('default_country_code', '', 'local_kwtsms');
 

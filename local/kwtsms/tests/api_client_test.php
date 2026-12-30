@@ -175,4 +175,27 @@ final class api_client_test extends \advanced_testcase {
         $this->assertFalse(api_client::is_configured());
         $this->assertEquals(0, api_client::get_cached_balance());
     }
+
+    /**
+     * A refused login is noted until kwtSMS accepts it, and only for a saved login.
+     */
+    public function test_note_login(): void {
+        $refused = ['result' => 'ERROR', 'code' => 'ERR003'];
+        api_client::note_login($refused);
+        $this->assertFalse(api_client::is_login_refused());
+
+        set_config('api_username', 'testuser', 'local_kwtsms');
+        set_config('api_password', 'testpass', 'local_kwtsms');
+        $this->assertTrue(api_client::is_login_refused());
+
+        api_client::note_login(['result' => 'ERROR', 'code' => 'ERR999']);
+        $this->assertTrue(api_client::is_login_refused());
+
+        api_client::note_login(['result' => 'OK']);
+        $this->assertFalse(api_client::is_login_refused());
+
+        api_client::note_login($refused);
+        api_client::logout();
+        $this->assertFalse((bool) get_config('local_kwtsms', 'login_refused'));
+    }
 }

@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+## [1.0.6] - 2026-12-30
+
+### Changed
+- A notice shows on the dashboard and the Gateway tab when kwtSMS refuses the saved API username or API password.
+- The template editor counts SMS parts.
+
+### Fixed
+- Bug fixes.
+
 ## [1.0.5] - 2026-12-24
 
 Please update: with grade SMS switched on, earlier versions could send a grade that was hidden in the gradebook.
